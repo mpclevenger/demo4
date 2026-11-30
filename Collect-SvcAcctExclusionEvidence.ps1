@@ -27,7 +27,7 @@
         Search 1  SQL audit activity (EventCode 33205): the account's changes in the in-scope databases,
                   with the same filters as the population search. Supports criteria 1 and 2.
         Search 2  Windows logons (EventCode 4624) on the in-scope SQL servers, by logon type.
-                  Domain accounts only; a SQL login cannot sign in to Windows. Supports criterion 1.
+                  Domain and local accounts; a SQL login cannot sign in to Windows. Supports criterion 1.
       Each search is opened in Splunk Web and screenshotted (query, time range, result count). The
       table under each screenshot is the search result as returned, so its row count matches the
       screenshot. The script does not set any criterion status: a person does that in the workbook.
@@ -62,9 +62,12 @@ $PopHeaderRow   = 45     # Population tab: header row of the accounts table (dat
 $PopTabCol      = 6      # Population tab: the Tab column (F)
 $LeadFirstRow   = 12     # Leadsheet: first row of the summary table
 $PicWidth       = 760    # width of a screenshot on an account tab, in points
-$AccountTypes   = @('Domain account', 'SQL login')
+$LogonTypeField    = 'logon_type'   # Splunk field holding the logon type on a logon event (4624). Capitals matter.
+$InteractiveTypes  = @('2', '7', '10', '11', '12', '13')
+$AccountTypes   = @('Domain account', 'Local account', 'SQL login')   # Search 2 runs for every type except SQL login
 $Classes        = @('Human', 'Non-human')
-# Applications treated as interactive tools (a prompt for the reviewer, not a verdict)
+# Application names treated as known interactive tools (an indicator for the reviewer, not a verdict).
+# The list is printed on every account tab.
 $HumanTools     = '(?i)management studio|ssms|sqlcmd|azure data studio|dbeaver|excel|toad|datagrip|powershell|python|linqpad|heidisql'
 
 # =====================================================================================
@@ -298,9 +301,10 @@ function Invoke-Evidence {
 $NumericCols = @('objects_touched', 'logons')
 $Disp = @{
     database = 'Database'; action = 'Action'; objects_touched = 'Objects touched'; application = 'Application'
-    client_host = 'Client host'; interactive_tool = 'Interactive tool'
-    server = 'Server'; logon_type = 'Logon type'; logon_type_name = 'Logon type name'; interactive = 'Interactive'; logons = 'Logons'
+    client_host = 'Client host'; interactive_tool = 'Known interactive tool'
+    host = 'Server'; logons = 'Logons'
 }
+$Disp[$LogonTypeField] = 'Logon type'
 function Get-Disp([string]$c) { if ($Disp.ContainsKey($c)) { $Disp[$c] } else { $c } }
 
 $ClrLavender = 15523812; $ClrSection = 15917529; $ClrHeader = 6567967; $ClrWhite = 16777215
@@ -443,12 +447,13 @@ function Write-Evidence($Pg, [int]$Row, $Ev, [string[]]$Columns) {
     return (Write-Table $Pg $r $Ev.Rows $Columns)
 }
 
+$ToolList = ($HumanTools -replace '^\(\?i\)', '') -replace '\|', ', '
 $S1Cols = @('database', 'action', 'objects_touched', 'application', 'client_host', 'interactive_tool')
-$S2Cols = @('server', 'logon_type', 'logon_type_name', 'interactive', 'logons')
+$S2Cols = @('host', $LogonTypeField, 'logons')
 
 # Writes one account tab. Returns the rows of the cells the Leadsheet links to.
 function Write-AccountPage($Pg, $Acct, $Res) {
-    $isDomain = ($Acct.Type -eq 'Domain account')
+    $isDomain = ($Acct.Type -ne 'SQL login')     # a Windows account (domain or local): Search 2 applies
     $s1 = $Res.S1; $s2 = $Res.S2
     $s1ok = ($s1 -and -not $s1.Error); $s2ok = ($s2 -and -not $s2.Error)
     $rows1 = @(if ($s1ok) { $s1.Rows }); $rows2 = @(if ($s2ok) { $s2.Rows })
@@ -464,8 +469,8 @@ function Write-AccountPage($Pg, $Acct, $Res) {
                  elseif (-not $s2ok) { 'Search 2 did not complete.' }
                  elseif ($s2empty) { 'Search 2 returned no logon events for this account, so an absence of interactive logons is not confirmed: review.' }
                  else {
-                     $inter = [int64](($rows2 | Where-Object { $_.interactive -eq 'Yes' } | Measure-Object -Property logons -Sum).Sum)
-                     $unk   = [int64](($rows2 | Where-Object { $_.interactive -eq 'Review' } | Measure-Object -Property logons -Sum).Sum)
+                     $inter = [int64](($rows2 | Where-Object { ([string]$_.$LogonTypeField).Trim() -in $InteractiveTypes } | Measure-Object -Property logons -Sum).Sum)
+                     $unk   = [int64](($rows2 | Where-Object { ([string]$_.$LogonTypeField).Trim() -notmatch '^\d+$' } | Measure-Object -Property logons -Sum).Sum)
                      "$inter." + $(if ($unk) { " Logon type not recorded on $unk logon(s): review." } else { '' })
                  }
     $schema = @($rows1 | Where-Object { $_.action -in @('Create', 'Alter', 'Drop') } | ForEach-Object { $_.action } | Select-Object -Unique)
@@ -480,19 +485,25 @@ function Write-AccountPage($Pg, $Acct, $Res) {
 
     $r = Write-Text $Pg ($r + 1) 'Search 1: SQL audit activity' -Section
     $r = Write-Text $Pg $r "Changes made by this account in the in-scope databases, $PeriodText. Same filters as the Population search (see the Population tab)." -Note
+    $r = Write-Text $Pg $r "Known interactive tool is Yes when the application name contains one of: $ToolList. Application and client host are reported by the connecting client." -Note
     $r = Write-Evidence $Pg $r $s1 $S1Cols
 
     $r = Write-Text $Pg ($r + 1) 'Search 2: Windows logons (EventCode 4624)' -Section
     if ($isDomain) {
-        $r = Write-Text $Pg $r "Logons by this account name on the in-scope SQL servers, $PeriodText, by logon type. Interactive logon types are 2 (console), 7 (unlock), 10 (Remote Desktop), 11 (cached), 12 (cached Remote Desktop) and 13 (cached unlock)." -Note
+        $r = Write-Text $Pg $r "Logons by this account name on the in-scope SQL servers, $PeriodText, by server and logon type." -Note
+        $r = Write-Text $Pg $r 'Logon types as named by Microsoft: 0 System, 2 Interactive, 3 Network, 4 Batch, 5 Service, 7 Unlock, 8 NetworkCleartext, 9 NewCredentials, 10 RemoteInteractive, 11 CachedInteractive, 12 CachedRemoteInteractive, 13 CachedUnlock. Counted as interactive here: 2, 7, 10, 11, 12, 13.'
+        $r = Write-Text $Pg $r 'Source: Microsoft, event 4624, Logon types and descriptions: https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624' -Note -Note
         $r = Write-Evidence $Pg $r $s2 $S2Cols
     } else {
         $r = Write-Text $Pg $r 'Not applicable: SQL login. A SQL login cannot sign in to Windows, so no search was run.' -Note
     }
 
     $r = Write-Text $Pg ($r + 1) '1. Non-interactive use' -Section
-    $r = Write-Text $Pg $r 'No interactive use observed in the period; the credential can only be retrieved through an approved checkout.' -Note
-    $r = Write-Pairs $Pg $r @(@('Interactive tools observed', "$toolText See Search 1."), @('Interactive Windows logons', "$logonText$(if ($isDomain) { ' See Search 2.' })"), @('Credential retrievals', 'See criterion 3.'))
+    $r = Write-Text $Pg $r 'The credential can only be retrieved through an approved checkout and is rotated after each retrieval. No indicators of interactive use were observed in the period.' -Note
+    $r = Write-Pairs $Pg $r @(, @('Credential retrievals', 'See criterion 3 (retrievals in the period, the reason for each, and the rotation that followed).'))
+    $r = Write-Text $Pg $r 'Supporting indicators from Splunk. Search 1 covers change activity only; an empty or clean result is the absence of an indicator, not proof.' -Note
+    $r = Write-Pairs $Pg $r @(@('Known interactive tools seen', "$toolText See Search 1."), @('Interactive Windows logons', "$logonText$(if ($isDomain) { ' See Search 2.' })"))
+    $r = Write-Dropdown $Pg $r 'Sources as expected (owner)' 'Yes,No'
     $out.S1 = $r; $r = Write-Dropdown $Pg $r 'Status' 'Met,Not met'
 
     $r = Write-Text $Pg ($r + 1) '2. Defined activity' -Section
@@ -501,9 +512,9 @@ function Write-AccountPage($Pg, $Acct, $Res) {
     $out.S2 = $r; $r = Write-Dropdown $Pg $r 'Status' 'Met,Not met'
 
     $r = Write-Text $Pg ($r + 1) '3. Credential custody' -Section
-    $r = Write-Text $Pg $r 'The credential is vaulted; checkout requires approval; retrievals in the period are logged and justified.' -Note
+    $r = Write-Text $Pg $r 'The credential is vaulted; checkout requires approval; each retrieval in the period has a reason and was followed by a password rotation.' -Note
     $r = Write-Pairs $Pg $r @(, @('Result', '')) -Fill
-    $r = Write-AttachBox $Pg $r 'CyberArk evidence (vaulted, approval required, retrievals in the period with the reason for each)'
+    $r = Write-AttachBox $Pg $r 'CyberArk evidence: the checkout report for this account and period and, for each retrieval, the reason or ticket and the password change that followed'
     $out.S3 = $r - 1; $r = Write-Dropdown $Pg ($r - 1) 'Status' 'Met,Not met'
 
     $r = Write-Text $Pg ($r + 1) '4. Least privilege' -Section
@@ -723,7 +734,8 @@ $PopulationSpl = ($SqlSource + " earliest=$EarliestEpoch latest=$LatestEpoch`n" 
 #   The account name is also given as a search term so Splunk reads only events that mention it; the
 #   exact match on the account is the where clause after the fields are read.
 #   objects_touched is the number of distinct objects. interactive_tool is Yes when the application
-#   name matches a known interactive tool (see $HumanTools at the top).
+#   name contains a known interactive tool (see $HumanTools at the top). It is an indicator only: the
+#   application name is reported by the connecting client.
 function Get-Search1Spl([string]$Account) {
     $bare = if ($Account -match '\\([^\\]+)$') { $Matches[1] } else { $Account }
     ('search ' + $SqlSource + ' ' + (ConvertTo-SplString $bare) + "`n" + $SqlFilter + "`n" + @'
@@ -742,31 +754,18 @@ function Get-Search1Spl([string]$Account) {
 '@).Replace('__ACCT__', (ConvertTo-SplString $Account.ToLower())).Replace('__TOOLS__', $HumanTools)
 }
 
-# ---- Search 2 (per domain account): Windows logons (EventCode 4624) on the in-scope SQL servers.
-#   Matched on the user name without the domain (Windows logs the domain separately). A name shared
-#   by two domains can only add logons, which errs toward review, never toward exclusion.
-#   Logon types 2 (console), 7 (unlock), 10 (Remote Desktop), 11 (cached), 12 (cached Remote Desktop)
-#   and 13 (cached unlock) are interactive.
-#   A logon with no recorded type is marked Review.
+# ---- Search 2 (per domain or local account): Windows logons (EventCode 4624) on the in-scope SQL
+#   servers, counted by server and logon type. The account is matched as a quoted search term: the
+#   user name without the domain, anywhere in the event. On a logon event the name appears under
+#   New Logon (the Subject is empty), so this selects logons by that account.
+#   The script adds up the logons whose type is interactive: 2 (console), 7 (unlock), 10 (Remote
+#   Desktop), 11 (cached), 12 (cached Remote Desktop), 13 (cached unlock). The tab shows the same legend.
 function Get-Search2Spl([string]$Account) {
     $bare = $(if ($Account -match '\\([^\\]+)$') { $Matches[1] } else { $Account }).ToLower()
     @'
-search index=__IDX__ source IN ("WinEventLog:Security","XmlWinEventLog:Security") EventCode=4624 host IN (__HOSTS__) __NAME__
-| eval account=lower(coalesce(TargetUserName, mvindex(Account_Name,-1)))
-| eval account=replace(account, "^.*\\\\", "")
-| where account=__NAME__
-| eval logon_type=coalesce(Logon_Type, LogonType, "")
-| eval logon_type=if(trim(logon_type)="", "unknown", trim(logon_type))
-| eval logon_type_name=case(logon_type="2","Interactive (console)", logon_type="3","Network", logon_type="4","Batch", logon_type="5","Service",
-                            logon_type="7","Unlock", logon_type="8","NetworkCleartext", logon_type="9","NewCredentials",
-                            logon_type="10","RemoteInteractive (RDP)", logon_type="11","CachedInteractive",
-                            logon_type="12","CachedRemoteInteractive", logon_type="13","CachedUnlock", true(),"Other")
-| eval interactive=case(in(logon_type,"2","7","10","11","12","13"), "Yes", logon_type="unknown", "Review", true(), "No")
-| stats count AS logons BY host logon_type logon_type_name interactive
-| rename host AS server
-| sort 0 server logon_type
-| table server logon_type logon_type_name interactive logons
-'@.Replace('__IDX__', $WinEventIndex).Replace('__HOSTS__', $HostsSpl).Replace('__NAME__', (ConvertTo-SplString $bare))
+search index=__IDX__ EventCode=4624 host IN (__HOSTS__) __NAME__
+| stats count AS logons BY host __TYPEFIELD__
+'@.Replace('__IDX__', $WinEventIndex).Replace('__HOSTS__', $HostsSpl).Replace('__TYPEFIELD__', $LogonTypeField).Replace('__NAME__', (ConvertTo-SplString $bare))
 }
 
 # [P] -PopulationSearch: print the population search and stop. Nothing is sent to Splunk.
@@ -824,11 +823,11 @@ if ($Todo.Count -eq 0) { throw 'No accounts are marked Non-human; nothing to ass
 
 # [C] SHOW THE SETTINGS
 Write-Banner 'SERVICE ACCOUNT EXCLUSION EVIDENCE COLLECTION'
-$nDomain = @($Todo | Where-Object { $_.Type -eq 'Domain account' }).Count
+$nDomain = @($Todo | Where-Object { $_.Type -ne 'SQL login' }).Count
 $banner = [ordered]@{
     'Run started'          = $RunStart.ToString('yyyy-MM-dd HH:mm:ss zzz')
     'Workbook'             = $WorkbookPath
-    'Accounts'             = "$($Accounts.Count) on the Population tab; $($Todo.Count) Non-human to assess ($nDomain domain accounts, $($Todo.Count - $nDomain) SQL logins)"
+    'Accounts'             = "$($Accounts.Count) on the Population tab; $($Todo.Count) Non-human to assess ($nDomain Windows accounts, $($Todo.Count - $nDomain) SQL logins)"
     'Searches to run'      = "$($Todo.Count + $nDomain) (one at a time)"
     'Review period'        = "$PeriodText (earliest=$EarliestEpoch latest=$LatestEpoch)"
     'In-scope SQL servers' = ($Hosts -join ', ')
@@ -856,7 +855,7 @@ foreach ($a in $Todo) {
     $res = @{ S1 = $null; S2 = $null }
     try { $res.S1 = Invoke-Evidence -Id "${tag}_Search1" -Spl (Get-Search1Spl $a.Account) -Columns $S1Cols }
     catch { Write-Host "    SEARCH 1 FAILED: $($_.Exception.Message)" -ForegroundColor Red; $res.S1 = [pscustomobject]@{ Error = $_.Exception.Message; ShotConfirmed = $true; Count = '' } }
-    if ($a.Type -eq 'Domain account') {
+    if ($a.Type -ne 'SQL login') {
         try { $res.S2 = Invoke-Evidence -Id "${tag}_Search2" -Spl (Get-Search2Spl $a.Account) -Columns $S2Cols }
         catch { Write-Host "    SEARCH 2 FAILED: $($_.Exception.Message)" -ForegroundColor Red; $res.S2 = [pscustomobject]@{ Error = $_.Exception.Message; ShotConfirmed = $true; Count = '' } }
     }
