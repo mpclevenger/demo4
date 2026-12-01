@@ -17,6 +17,11 @@
            For every account marked Non-human: runs the searches, takes the Splunk screenshots and
            adds one tab for the account. The finished workbook is in the new SvcAcctEvidence_ folder.
 
+      If the workbook cannot be built (for example Excel fails), nothing has to be run again in Splunk:
+        .\Collect-SvcAcctExclusionEvidence.ps1 -RebuildFrom '<the SvcAcctEvidence_ folder>'
+      Every search's text, results and screenshot are saved in the run folder's _working subfolder
+      as soon as that search finishes, and they are kept.
+
       If Windows blocks the script, use: powershell -ExecutionPolicy Bypass -File .\Collect-SvcAcctExclusionEvidence.ps1
       The Splunk token is read from the SPLUNK_TOKEN environment variable; it is never prompted for or logged.
       Sign in to Splunk Web in your browser first. Close anything sensitive: screenshots capture the whole screen.
@@ -45,6 +50,7 @@ param(
     [string]    $Workbook      = '',                                         # your filled-in copy of the template
     # ================================ do not edit below this line ===================================
     [switch] $PopulationSearch,
+    [string] $RebuildFrom = '',            # a run folder: rebuild its workbook from the saved results, without Splunk
     [string] $ServerSetsCsv = (Join-Path $PSScriptRoot 'server_sets.csv'),
     [string] $OutputRoot = $PSScriptRoot,
     [int]    $JobTimeoutSeconds = 3600,
@@ -194,6 +200,15 @@ function Save-SplunkScreenshot([string]$Id, [string]$Sid) {
     @{ File = $file; Confirmed = $activated }
 }
 
+# Saves everything collected so far (accounts, results, screenshot paths) to _working\RunState.xml.
+# Called after every account, so -RebuildFrom can build the workbook later without running Splunk again.
+function Save-State {
+    try {
+        @{ RunId = $RunId; PeriodText = $PeriodText; Hosts = $Hosts; NoScreenshot = [bool]$NoScreenshot; Accounts = $Accounts; Results = $script:Results } |
+            Export-Clixml -LiteralPath (Join-Path $WorkDir 'RunState.xml') -Depth 8
+    } catch { Write-Host "    WARNING: could not save the run state ($($_.Exception.Message)). The results of this run cannot be rebuilt later." -ForegroundColor Yellow }
+}
+
 function Write-Banner([string]$text) {
     Write-Host ('=' * 90) -ForegroundColor Cyan
     Write-Host $text -ForegroundColor Cyan
@@ -283,6 +298,10 @@ function Invoke-Evidence {
     })
 
     Write-Host ("    Splunk result count={0}  rows received={1}" -f $splunkCount, $data.Count)
+    # Keep a copy on disk straight away, so nothing is lost if a later step fails
+    Set-Content -LiteralPath (Join-Path $WorkDir "${Id}_search.txt") -Value $Spl -Encoding UTF8
+    if ($data.Count) { $data | Export-Csv -LiteralPath (Join-Path $WorkDir "${Id}_results.csv") -NoTypeInformation -Encoding UTF8 }
+    else { Set-Content -LiteralPath (Join-Path $WorkDir "${Id}_results.csv") -Value ('"' + ($Columns -join '","') + '"') -Encoding UTF8 }
     foreach ($i in $issues) { Write-Host "    SPLUNK ISSUE: $i" -ForegroundColor Red }
     if ($data.Count -ne $splunkCount) { $issues += "rows received ($($data.Count)) do not equal Splunk's result count ($splunkCount)" }
     if ($issues.Count) { throw "$Id results may be incomplete (SID $sid): $($issues -join ' | ')" }
@@ -491,8 +510,8 @@ function Write-AccountPage($Pg, $Acct, $Res) {
     $r = Write-Text $Pg ($r + 1) 'Search 2: Windows logons (EventCode 4624)' -Section
     if ($isDomain) {
         $r = Write-Text $Pg $r "Logons by this account name on the in-scope SQL servers, $PeriodText, by server and logon type." -Note
-        $r = Write-Text $Pg $r 'Logon types as named by Microsoft: 0 System, 2 Interactive, 3 Network, 4 Batch, 5 Service, 7 Unlock, 8 NetworkCleartext, 9 NewCredentials, 10 RemoteInteractive, 11 CachedInteractive, 12 CachedRemoteInteractive, 13 CachedUnlock. Counted as interactive here: 2, 7, 10, 11, 12, 13.'
-        $r = Write-Text $Pg $r 'Source: Microsoft, event 4624, Logon types and descriptions: https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624' -Note -Note
+        $r = Write-Text $Pg $r 'Logon types as named by Microsoft: 0 System, 2 Interactive, 3 Network, 4 Batch, 5 Service, 7 Unlock, 8 NetworkCleartext, 9 NewCredentials, 10 RemoteInteractive, 11 CachedInteractive, 12 CachedRemoteInteractive, 13 CachedUnlock. Counted as interactive here: 2, 7, 10, 11, 12, 13.' -Note
+        $r = Write-Text $Pg $r 'Source: Microsoft, event 4624, Logon types and descriptions: https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624' -Note
         $r = Write-Evidence $Pg $r $s2 $S2Cols
     } else {
         $r = Write-Text $Pg $r 'Not applicable: SQL login. A SQL login cannot sign in to Windows, so no search was run.' -Note
@@ -781,24 +800,44 @@ if ($PopulationSearch) {
     return
 }
 
-# [B] READ THE POPULATION TAB of your workbook. The run stops here if anything is missing.
-if (-not $Workbook) { throw 'No workbook given. Put the path of your filled-in workbook in $Workbook in the SETTINGS at the top of this script.' }
-$WorkbookPath = (Resolve-Path $Workbook).Path
-$RunStart = Get-Date
-$RunId    = $RunStart.ToString('yyyyMMdd_HHmmss')
-$RunDir   = Join-Path (Resolve-Path $OutputRoot) "SvcAcctEvidence_$RunId"
-# Working files (screenshots, transcript, the input workbook copy) go to _working. It is deleted once the
-# workbook is built, because the screenshots and results are in the workbook; it is kept if the run fails.
-$WorkDir  = Join-Path $RunDir '_working'
-New-Item -ItemType Directory -Path $WorkDir -Force | Out-Null
-Start-Transcript -Path (Join-Path $WorkDir 'Transcript.txt') | Out-Null
-$WorkbookCopy = Join-Path $WorkDir 'Workbook_Input.xlsx'
-$WorkbookOut  = Join-Path $RunDir "SvcAcct_Exclusion_Assessment_$RunId.xlsx"
+# [B] SET UP THE RUN FOLDER, then read the Population tab of your workbook (or, with -RebuildFrom,
+#     load the saved results of an earlier run). The run stops here if anything is missing.
+# Working files go to _working inside the run folder and are kept: the input workbook copy, the text
+# and results of every search, the screenshots, the transcript and RunState.xml.
 $script:Results = @{}
 $script:RunError = ''
 $Accounts = @(); $Todo = @()
+if ($RebuildFrom) {
+    $RunDir  = (Resolve-Path $RebuildFrom).Path
+    $WorkDir = Join-Path $RunDir '_working'
+    $statePath = Join-Path $WorkDir 'RunState.xml'
+    if (-not (Test-Path -LiteralPath $statePath)) { throw "No saved results in $WorkDir (RunState.xml not found). That run cannot be rebuilt." }
+    Start-Transcript -Path (Join-Path $WorkDir 'Transcript_Rebuild.txt') | Out-Null
+    $state = Import-Clixml -LiteralPath $statePath
+    $RunId = [string]$state.RunId; $PeriodText = [string]$state.PeriodText; $Hosts = @($state.Hosts)
+    if ($state.NoScreenshot) { $NoScreenshot = $true }
+    $Accounts = @($state.Accounts); $script:Results = $state.Results
+    # Screenshots are looked up in this folder's _working, in case the run folder was moved
+    foreach ($k in @($script:Results.Keys)) {
+        foreach ($sx in 'S1', 'S2') { $ev = $script:Results[$k][$sx]; if ($ev -and $ev.Shot) { $ev.Shot = Join-Path $WorkDir (Split-Path -Leaf $ev.Shot) } }
+    }
+    $Todo = @($Accounts | Where-Object { $_.Class -eq 'Non-human' })
+    Write-Banner "REBUILDING THE WORKBOOK from the saved results in $RunDir (nothing is sent to Splunk)"
+} else {
+    if (-not $Workbook) { throw 'No workbook given. Put the path of your filled-in workbook in $Workbook in the SETTINGS at the top of this script.' }
+    $WorkbookPath = (Resolve-Path $Workbook).Path
+    $RunStart = Get-Date
+    $RunId    = $RunStart.ToString('yyyyMMdd_HHmmss')
+    $RunDir   = Join-Path (Resolve-Path $OutputRoot) "SvcAcctEvidence_$RunId"
+    $WorkDir  = Join-Path $RunDir '_working'
+    New-Item -ItemType Directory -Path $WorkDir -Force | Out-Null
+    Start-Transcript -Path (Join-Path $WorkDir 'Transcript.txt') | Out-Null
+}
+$WorkbookCopy = Join-Path $WorkDir 'Workbook_Input.xlsx'
+$WorkbookOut  = Join-Path $RunDir "SvcAcct_Exclusion_Assessment_$RunId.xlsx"
 
 try {
+if (-not $RebuildFrom) {
 try { Copy-Item -LiteralPath $WorkbookPath -Destination $WorkbookCopy -ErrorAction Stop }
 catch { throw "Could not copy $WorkbookPath ($($_.Exception.Message)). Close it in Excel and run again." }
 $sheetNames = @(Get-XlsxSheetNames $WorkbookCopy)
@@ -860,7 +899,9 @@ foreach ($a in $Todo) {
         catch { Write-Host "    SEARCH 2 FAILED: $($_.Exception.Message)" -ForegroundColor Red; $res.S2 = [pscustomobject]@{ Error = $_.Exception.Message; ShotConfirmed = $true; Count = '' } }
     }
     $script:Results[$a.Key] = $res
+    Save-State
 }
+}   # end of: not a rebuild
 
 } catch {
     # [X] AN ERROR OUTSIDE A SEARCH (inputs, Splunk sign-in): the run stops and step F reports it.
@@ -907,6 +948,8 @@ if ($summary.Count -and -not $script:RunError) {
     catch {
         Write-Host "Workbook build failed: $($_.Exception.Message)" -ForegroundColor Red
         Write-Host $_.ScriptStackTrace -ForegroundColor Yellow
+        Write-Host 'NOTHING IS LOST: the results and screenshots of this run are saved. Once the problem is fixed, rebuild the workbook without running Splunk again:' -ForegroundColor Yellow
+        Write-Host ("    .\{0} -RebuildFrom '{1}'" -f (Split-Path -Leaf $PSCommandPath), $RunDir) -ForegroundColor Yellow
         $runFailed = $true; $overall = 'FAILED - the workbook could not be built'
     }
 }
@@ -918,12 +961,7 @@ Write-Host ("OVERALL STATUS : {0}" -f $overall) -ForegroundColor $(if ($runFaile
 if ($wbOk) { Write-Host "Workbook       : $WorkbookOut" -ForegroundColor Green }
 try { Stop-Transcript | Out-Null } catch { }
 
-if ($wbOk -and -not $runFailed -and -not $check.Count) {
-    try { Remove-Item -LiteralPath $WorkDir -Recurse -Force -ErrorAction Stop; Write-Host 'Working files removed. The run folder holds the finished workbook.' }
-    catch { Write-Host "Could not remove the _working folder ($($_.Exception.Message)). Delete it before sharing the run folder." -ForegroundColor Yellow }
-    Write-Host 'Next: open the workbook, check every screenshot shows the Splunk search page, then complete the shaded cells.'
-} else {
-    Write-Host 'Working files kept in the _working folder for troubleshooting.' -ForegroundColor Yellow
-}
+Write-Host "Working files (search text, results, screenshots) are kept in $WorkDir"
+if ($wbOk -and -not $runFailed) { Write-Host 'Next: open the workbook, check every screenshot shows the Splunk search page, then complete the shaded cells.' }
 Write-Host 'RUN FINISHED.' -ForegroundColor Green
 }
