@@ -72,9 +72,6 @@ $LogonTypeField    = 'logon_type'   # Splunk field holding the logon type on a l
 $InteractiveTypes  = @('2', '7', '10', '11', '12', '13')
 $AccountTypes   = @('Domain account', 'Local account', 'SQL login')   # Search 2 runs for every type except SQL login
 $Classes        = @('Human', 'Non-human')
-# Application names treated as known interactive tools (an indicator for the reviewer, not a verdict).
-# The list is printed on every account tab.
-$HumanTools     = '(?i)management studio|ssms|sqlcmd|azure data studio|dbeaver|excel|toad|datagrip|powershell|python|linqpad|heidisql'
 
 # =====================================================================================
 # [D] REGION: SPLUNK CONNECTION. Change only if your Splunk setup needs it.
@@ -320,7 +317,7 @@ function Invoke-Evidence {
 $NumericCols = @('objects_touched', 'logons')
 $Disp = @{
     database = 'Database'; action = 'Action'; objects_touched = 'Objects touched'; application = 'Application'
-    client_host = 'Client host'; interactive_tool = 'Known interactive tool'
+    client_host = 'Client host'
     host = 'Server'; logons = 'Logons'
 }
 $Disp[$LogonTypeField] = 'Logon type'
@@ -466,8 +463,7 @@ function Write-Evidence($Pg, [int]$Row, $Ev, [string[]]$Columns) {
     return (Write-Table $Pg $r $Ev.Rows $Columns)
 }
 
-$ToolList = ($HumanTools -replace '^\(\?i\)', '') -replace '\|', ', '
-$S1Cols = @('database', 'action', 'objects_touched', 'application', 'client_host', 'interactive_tool')
+$S1Cols = @('database', 'action', 'objects_touched', 'application', 'client_host')
 $S2Cols = @('host', $LogonTypeField, 'logons')
 
 # Writes one account tab. Returns the rows of the cells the Leadsheet links to.
@@ -478,12 +474,13 @@ function Write-AccountPage($Pg, $Acct, $Res) {
     $rows1 = @(if ($s1ok) { $s1.Rows }); $rows2 = @(if ($s2ok) { $s2.Rows })
 
     # What the searches show, in one line each. The script states what was observed; it does not set a status.
-    $tools = @($rows1 | Where-Object { $_.interactive_tool -eq 'Yes' } | ForEach-Object { $_.application } | Select-Object -Unique)
+    $apps  = @($rows1 | ForEach-Object { $_.application } | Select-Object -Unique)
+    $chost = @($rows1 | ForEach-Object { $_.client_host } | Select-Object -Unique)
     $notRec = @($rows1 | Where-Object { $_.application -eq '(not recorded)' -or $_.client_host -eq '(not recorded)' }).Count
     $s1empty = ($s1ok -and $rows1.Count -eq 0); $s2empty = ($isDomain -and $s2ok -and $rows2.Count -eq 0)
     $emptyText = 'Search 1 returned no rows although the account is in the population, so nothing is confirmed: check the account name on the Population tab matches the population search result exactly, then run again.'
     $toolText = if (-not $s1ok) { 'Search 1 did not complete.' } elseif ($s1empty) { $emptyText }
-                else { $(if ($tools.Count) { "Yes: $($tools -join '; ')." } else { 'None.' }) + $(if ($notRec) { " Application or client host not recorded on $notRec row(s): review." } else { '' }) }
+                else { "$($apps.Count) application(s) from $($chost.Count) client host(s)." + $(if ($notRec) { " Application or client host not recorded on $notRec row(s): review." } else { '' }) }
     $logonText = if (-not $isDomain) { 'Not applicable: SQL login.' }
                  elseif (-not $s2ok) { 'Search 2 did not complete.' }
                  elseif ($s2empty) { 'Search 2 returned no logon events for this account, so an absence of interactive logons is not confirmed: review.' }
@@ -504,7 +501,7 @@ function Write-AccountPage($Pg, $Acct, $Res) {
 
     $r = Write-Text $Pg ($r + 1) 'Search 1: SQL audit activity' -Section
     $r = Write-Text $Pg $r "Changes made by this account in the in-scope databases, $PeriodText. Same filters as the Population search (see the Population tab)." -Note
-    $r = Write-Text $Pg $r "Known interactive tool is Yes when the application name contains one of: $ToolList. Application and client host are reported by the connecting client." -Note
+    $r = Write-Text $Pg $r 'Application and client host are shown as recorded in the SQL audit event; they are reported by the connecting client.' -Note
     $r = Write-Evidence $Pg $r $s1 $S1Cols
 
     $r = Write-Text $Pg ($r + 1) 'Search 2: Windows logons (EventCode 4624)' -Section
@@ -520,8 +517,8 @@ function Write-AccountPage($Pg, $Acct, $Res) {
     $r = Write-Text $Pg ($r + 1) '1. Non-interactive use' -Section
     $r = Write-Text $Pg $r 'The credential can only be retrieved through an approved checkout and is rotated after each retrieval. No indicators of interactive use were observed in the period.' -Note
     $r = Write-Pairs $Pg $r @(, @('Credential retrievals', 'See criterion 3 (retrievals in the period, the reason for each, and the rotation that followed).'))
-    $r = Write-Text $Pg $r 'Supporting indicators from Splunk. Search 1 covers change activity only; an empty or clean result is the absence of an indicator, not proof.' -Note
-    $r = Write-Pairs $Pg $r @(@('Known interactive tools seen', "$toolText See Search 1."), @('Interactive Windows logons', "$logonText$(if ($isDomain) { ' See Search 2.' })"))
+    $r = Write-Text $Pg $r 'Supporting information from Splunk. Search 1 covers change activity only. The owner reviews the applications and client hosts in Search 1 and confirms they are the expected sources.' -Note
+    $r = Write-Pairs $Pg $r @(@('Applications and client hosts', "$toolText See Search 1."), @('Interactive Windows logons', "$logonText$(if ($isDomain) { ' See Search 2.' })"))
     $r = Write-Dropdown $Pg $r 'Sources as expected (owner)' 'Yes,No'
     $out.S1 = $r; $r = Write-Dropdown $Pg $r 'Status' 'Met,Not met'
 
@@ -752,9 +749,8 @@ $PopulationSpl = ($SqlSource + " earliest=$EarliestEpoch latest=$LatestEpoch`n" 
 # ---- Search 1 (per account): the account's changes, as database x action x application x client host.
 #   The account name is also given as a search term so Splunk reads only events that mention it; the
 #   exact match on the account is the where clause after the fields are read.
-#   objects_touched is the number of distinct objects. interactive_tool is Yes when the application
-#   name contains a known interactive tool (see $HumanTools at the top). It is an indicator only: the
-#   application name is reported by the connecting client.
+#   objects_touched is the number of distinct objects. The applications and client hosts are listed
+#   as recorded; the owner assesses whether they are the expected sources.
 function Get-Search1Spl([string]$Account) {
     $bare = if ($Account -match '\\([^\\]+)$') { $Matches[1] } else { $Account }
     ('search ' + $SqlSource + ' ' + (ConvertTo-SplString $bare) + "`n" + $SqlFilter + "`n" + @'
@@ -766,11 +762,10 @@ function Get-Search1Spl([string]$Account) {
 | eval application=if(isnull(application_name) OR trim(application_name)="", "(not recorded)", trim(application_name))
 | eval client_host=if(isnull(host_name) OR trim(host_name)="", "(not recorded)", trim(host_name))
 | stats dc(object_name) AS objects_touched BY database_name action application client_host
-| eval interactive_tool=if(match(application, "__TOOLS__"), "Yes", "No")
 | rename database_name AS database
 | sort 0 database action application client_host
-| table database action objects_touched application client_host interactive_tool
-'@).Replace('__ACCT__', (ConvertTo-SplString $Account.ToLower())).Replace('__TOOLS__', $HumanTools)
+| table database action objects_touched application client_host
+'@).Replace('__ACCT__', (ConvertTo-SplString $Account.ToLower()))
 }
 
 # ---- Search 2 (per domain or local account): Windows logons (EventCode 4624) on the in-scope SQL
