@@ -60,6 +60,8 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$ScriptVersion = '2026-12-01 b'     # shown at the start of every run, so you can tell which copy is running
+Write-Host "Collect-SvcAcctExclusionEvidence.ps1 version $ScriptVersion"
 
 # =====================================================================================
 # LAYOUT: where the script reads and writes in the workbook. Change only with the template.
