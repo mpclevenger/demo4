@@ -1,0 +1,83 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="AWS coverage decision" id="aws1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageWidth="1169" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Does Databricks on AWS need AWS coverage?&lt;/b&gt;" style="text;html=1;align=left;fontSize=20;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="700" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="n_start" value="In-scope table identified" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;arcSize=50;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="400" y="90" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n_q1" value="Where are the&lt;br&gt;data files stored?" style="whiteSpace=wrap;html=1;fontSize=12;rhombus;fillColor=#FFFFFF;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="385" y="190" width="230" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="n_host" value="Storage hosted by Databricks&lt;br&gt;Rely on the vendor's SOC report;&lt;br&gt;no AWS storage coverage needed" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;arcSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="735" y="205" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n_q2" value="Is that AWS account&lt;br&gt;already under cloud&lt;br&gt;controls?" style="whiteSpace=wrap;html=1;fontSize=12;rhombus;fillColor=#FFFFFF;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="385" y="370" width="230" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="n_map" value="Map the existing controls to&lt;br&gt;these buckets and IAM roles" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;arcSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="15" y="390" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n_add" value="Bring the account into scope" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;arcSize=12;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;" vertex="1" parent="1">
+          <mxGeometry x="735" y="390" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cov" value="Confirm coverage of: privileged access,&lt;br&gt;IAM role and bucket policy changes,&lt;br&gt;access logging, backup" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;arcSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="375" y="550" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n_q3" value="Classic or&lt;br&gt;serverless compute?" style="whiteSpace=wrap;html=1;fontSize=12;rhombus;fillColor=#FFFFFF;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="385" y="680" width="230" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cl" value="Add compute and network in&lt;br&gt;the AWS account to coverage" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;arcSize=12;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;" vertex="1" parent="1">
+          <mxGeometry x="15" y="700" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n_sv" value="Compute runs in Databricks' account&lt;br&gt;Rely on the vendor's SOC report" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;arcSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="735" y="700" width="250" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="n_end" value="AWS coverage defined" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;arcSize=50;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="400" y="860" width="200" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="" edge="1" parent="1" source="n_start" target="n_q1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="Databricks-hosted" edge="1" parent="1" source="n_q1" target="n_host" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="S3 bucket in the&lt;br&gt;customer's AWS account" edge="1" parent="1" source="n_q1" target="n_q2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Yes" edge="1" parent="1" source="n_q2" target="n_map" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="No" edge="1" parent="1" source="n_q2" target="n_add" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" edge="1" parent="1" source="n_map" target="n_cov" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="" edge="1" parent="1" source="n_add" target="n_cov" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" edge="1" parent="1" source="n_cov" target="n_q3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Classic" edge="1" parent="1" source="n_q3" target="n_cl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="Serverless" edge="1" parent="1" source="n_q3" target="n_sv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" edge="1" parent="1" source="n_cl" target="n_end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" edge="1" parent="1" source="n_sv" target="n_end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=1;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
