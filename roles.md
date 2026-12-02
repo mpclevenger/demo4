@@ -147,3 +147,26 @@ It is recommended that roles with no users assigned are assessed for removal.
 - Observations raised and evidence of their resolution
 - Updated roles inventory
 
+
+
+
+## Changes to roles
+
+New roles, changes to the permissions within a role, and removal of a role should follow the firmwide change management process.
+
+### What a change should include
+
+- Approval from the role approver or delegate before the change is made
+- For a new role, a completed inventory entry, including its description, reason needed, role approver, and delegate
+- For a change to permissions, the permissions being added or removed and the reason for the change
+- For a new role or a change to permissions, an assessment of whether the change introduces a conflict, with the conflict matrix updated where it does
+- For removal of a role, confirmation that no users remain assigned to it
+
+### Updating the inventory
+
+The roles inventory should be updated when the change is made, so that the description and privileged designation reflect the role as it exists in the source system.
+
+### Evidence to retain
+
+- Change record, including the approval from the role approver or delegate
+- Updated roles inventory entry

@@ -1,0 +1,236 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Architecture map" id="map1">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" page="1" pageWidth="1760" pageHeight="1230" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Databricks on AWS: how the components fit together&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;fontSize=20;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="900" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="idp" value="&lt;b&gt;Identity provider&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FBFAF7;strokeColor=#5F5E5A;fontColor=#2C2C2A;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="110" width="250" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="idp1" value="&lt;b&gt;Users and groups&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Source of record&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="145" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="idp2" value="&lt;b&gt;Sign-in&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Single sign-on with MFA&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="213" width="210" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="idpc" value="&lt;font style=&quot;font-size:11px&quot;&gt;Controlled by its administrators&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="60" y="284" width="210" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="git" value="&lt;b&gt;Source control and deployment&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FBFAF7;strokeColor=#5F5E5A;fontColor=#2C2C2A;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="250" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="git1" value="&lt;b&gt;Git repository&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Code and job definitions&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="455" width="210" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="git2" value="&lt;b&gt;Deployment pipeline&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Deploys as a service principal&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="520" width="210" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="acct" value="&lt;b&gt;Databricks account&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FFFFFF;strokeColor=#534AB7;fontColor=#26215C;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="420" y="80" width="1300" height="800" as="geometry" />
+        </mxCell>
+        <mxCell id="acctc" value="&lt;font style=&quot;font-size:11px&quot;&gt;Controlled by account admins&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="86" width="250" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ids" value="&lt;b&gt;Account identities&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F7F6FE;strokeColor=#534AB7;fontColor=#26215C;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="500" y="120" width="560" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="u" value="&lt;b&gt;Users&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="515" y="150" width="165" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="g" value="&lt;b&gt;Groups&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="692" y="150" width="165" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="sp" value="&lt;b&gt;Service principals&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Non-human identities&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="869" y="150" width="175" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="aud" value="&lt;b&gt;Audit log and system tables&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Record sign-ins, permission changes, job runs and data access&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;across the account and its workspaces. Read-only; hosted by Databricks.&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E6F1FB;strokeColor=#185FA5;fontColor=#0C2D50;" vertex="1" parent="1">
+          <mxGeometry x="1090" y="120" width="600" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ws" value="&lt;b&gt;Workspace&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F7F6FE;strokeColor=#534AB7;fontColor=#26215C;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="500" y="260" width="560" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="ws0" value="&lt;b&gt;Notebooks&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;and code&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="515" y="292" width="125" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ws1" value="&lt;b&gt;Jobs&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Scheduled work&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="650" y="292" width="125" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ws2" value="&lt;b&gt;Dashboards&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="785" y="292" width="125" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ws3" value="&lt;b&gt;SQL queries&lt;/b&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="920" y="292" width="125" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="wsc" value="&lt;font style=&quot;font-size:11px&quot;&gt;Controlled by workspace admins and permissions on each object&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="515" y="385" width="530" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sv" value="&lt;b&gt;Serverless compute&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Runs in Databricks&amp;#x27; account&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="500" y="480" width="270" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uc" value="&lt;b&gt;Unity Catalog metastore: one per region&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F7F6FE;strokeColor=#534AB7;fontColor=#26215C;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="500" y="600" width="560" height="265" as="geometry" />
+        </mxCell>
+        <mxCell id="cat" value="&lt;b&gt;Catalog: for example, one per environment&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F7F6FE;strokeColor=#534AB7;fontColor=#26215C;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="515" y="630" width="530" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="sch" value="&lt;b&gt;Schema: a group of related tables&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F7F6FE;strokeColor=#534AB7;fontColor=#26215C;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="530" y="660" width="500" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="t0" value="&lt;b&gt;Table&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;The data&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="545" y="695" width="145" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="&lt;b&gt;Table&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;The data&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="707" y="695" width="145" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="&lt;b&gt;View&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;A saved query&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="869" y="695" width="145" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="ucc" value="&lt;font style=&quot;font-size:11px&quot;&gt;Controlled by metastore admin, object owners and grants to groups&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="515" y="828" width="530" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="lb" value="&lt;b&gt;Lakebase project: managed Postgres&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F7F6FE;strokeColor=#534AB7;fontColor=#26215C;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="260" width="560" height="395" as="geometry" />
+        </mxCell>
+        <mxCell id="oauth" value="&lt;b&gt;OAuth role&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Linked to a Databricks identity&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Signs in with a one-hour token&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="295" width="255" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="native" value="&lt;b&gt;Native password role&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Has its own password&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;No Databricks identity behind it&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;" vertex="1" parent="1">
+          <mxGeometry x="1420" y="295" width="255" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="br" value="&lt;b&gt;Branch: an isolated copy of the data&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F7F6FE;strokeColor=#534AB7;fontColor=#26215C;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="385" width="530" height="215" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b&gt;Database&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F7F6FE;strokeColor=#534AB7;fontColor=#26215C;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="415" width="500" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="psch" value="&lt;b&gt;Schema&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F7F6FE;strokeColor=#534AB7;fontColor=#26215C;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="1175" y="445" width="470" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="p0" value="&lt;b&gt;Table&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;The data&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="478" width="135" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" value="&lt;b&gt;Table&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;The data&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="1342" y="478" width="135" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="&lt;b&gt;View&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;A saved query&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="1494" y="478" width="135" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="lbc" value="&lt;font style=&quot;font-size:11px&quot;&gt;Controlled by Postgres roles and grants, separate from Unity Catalog&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="1145" y="612" width="530" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="sync" value="&lt;b&gt;Synced tables and Lakehouse Sync&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Copy data between the lakehouse and Postgres&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="720" width="560" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="aws" value="&lt;b&gt;Customer AWS account&lt;/b&gt;" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FBFAF7;strokeColor=#5F5E5A;fontColor=#2C2C2A;verticalAlign=top;align=left;spacingLeft=8;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="420" y="930" width="1300" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="awsc" value="&lt;font style=&quot;font-size:11px&quot;&gt;Controlled by AWS account administrators&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="936" width="250" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cl" value="&lt;b&gt;Classic compute&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Runs in the customer&amp;#x27;s AWS account&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="500" y="975" width="270" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="iam" value="&lt;b&gt;IAM role&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;How Databricks reaches the bucket&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="830" y="975" width="230" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;S3 bucket&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;The data files&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="975" width="270" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ct" value="&lt;b&gt;AWS CloudTrail&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Records access made in AWS&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E6F1FB;strokeColor=#185FA5;fontColor=#0C2D50;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="975" width="240" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="direct" value="&lt;b&gt;Direct access to the bucket&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Bypasses Unity Catalog and its audit log&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="1085" width="270" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="provisions identities;&lt;br&gt;single sign-on" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=1.000;exitY=0.261;entryX=0.000;entryY=0.500;strokeColor=#5F5E5A;" edge="1" parent="1" source="idp" target="ids">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="deploys code&lt;br&gt;and jobs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=1.000;exitY=0.500;entryX=0.000;entryY=0.500;strokeColor=#5F5E5A;" edge="1" parent="1" source="git" target="ws">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="505" />
+              <mxPoint x="360" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="assigned to workspaces" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=0.500;exitY=1.000;entryX=0.500;entryY=0.000;strokeColor=#5F5E5A;" edge="1" parent="1" source="ids" target="ws">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="runs on" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=0.241;exitY=1.000;entryX=0.500;entryY=0.000;strokeColor=#5F5E5A;" edge="1" parent="1" source="ws" target="sv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="runs on" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=0.000;exitY=0.824;entryX=0.000;entryY=0.500;strokeColor=#5F5E5A;" edge="1" parent="1" source="ws" target="cl">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="400" />
+              <mxPoint x="460" y="1010" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="requests data;&lt;br&gt;grant checked" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=0.741;exitY=1.000;entryX=0.357;entryY=0.000;strokeColor=#5F5E5A;" edge="1" parent="1" source="sv" target="uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="requests data;&lt;br&gt;grant checked" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=0.741;exitY=0.000;entryX=0.357;entryY=1.000;strokeColor=#5F5E5A;" edge="1" parent="1" source="cl" target="uc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="uses the IAM role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=0.795;exitY=1.000;entryX=0.500;entryY=0.000;strokeColor=#5F5E5A;" edge="1" parent="1" source="uc" target="iam">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=1.000;exitY=0.500;entryX=0.000;entryY=0.500;strokeColor=#5F5E5A;" edge="1" parent="1" source="iam" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="signs in with a token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=0.893;exitY=1.000;entryX=0.498;entryY=0.000;strokeColor=#5F5E5A;" edge="1" parent="1" source="ids" target="oauth">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="240" />
+              <mxPoint x="1272" y="240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=1.000;exitY=0.585;entryX=0.000;entryY=0.500;strokeColor=#5F5E5A;startArrow=block;startFill=1;" edge="1" parent="1" source="uc" target="sync">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=0.500;exitY=0.000;entryX=0.500;entryY=1.000;strokeColor=#5F5E5A;startArrow=block;startFill=1;" edge="1" parent="1" source="sync" target="lb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=2;fontSize=11;labelBackgroundColor=#FFFFFF;fontColor=#444441;exitX=0.500;exitY=0.000;entryX=0.500;entryY=1.000;dashed=1;strokeColor=#D85A30;" edge="1" parent="1" source="direct" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lg0" value="" style="rounded=1;fillColor=#EEEDFE;strokeColor=#534AB7;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1186" width="18" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="lt0" value="Databricks" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="64" y="1184" width="190" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="lg1" value="" style="rounded=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="270" y="1186" width="18" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="lt1" value="Outside Databricks" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="294" y="1184" width="190" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="lg2" value="" style="rounded=1;fillColor=#E1F5EE;strokeColor=#0F6E56;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1186" width="18" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="lt2" value="Who controls it" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="524" y="1184" width="190" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="lg3" value="" style="rounded=1;fillColor=#E6F1FB;strokeColor=#185FA5;" vertex="1" parent="1">
+          <mxGeometry x="730" y="1186" width="18" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="lt3" value="Where activity is recorded" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="754" y="1184" width="190" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="lg4" value="" style="rounded=1;fillColor=#FAECE7;strokeColor=#993C1D;" vertex="1" parent="1">
+          <mxGeometry x="960" y="1186" width="18" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="lt4" value="Needs attention" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="984" y="1184" width="190" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

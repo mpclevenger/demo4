@@ -1,0 +1,625 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Overview" id="b1">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b1c2" value="DATABRICKS BRIEFINGS" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="500" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c3" value="&lt;b&gt;Databricks for control professionals&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=22;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c4" value="Seven briefings. Six answer one question each with a picture, three things to know, recommended practice, tips, a familiar equivalent and questions to ask. The seventh is a reference on roles." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="76" width="1090" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c5" value="" style="line;strokeColor=#B4B2A9;strokeWidth=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="1090" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c6" value="&lt;font style=&quot;font-size:11px&quot;&gt;Briefing 1&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:15px&quot;&gt;What is it?&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;The platform in one picture&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c7" value="&lt;font style=&quot;font-size:11px&quot;&gt;Briefing 2&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:15px&quot;&gt;Who gets in?&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;People, administrators and the routes around sign-in&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="317" y="140" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c8" value="&lt;font style=&quot;font-size:11px&quot;&gt;Briefing 3&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:15px&quot;&gt;Who can touch the data?&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Permissions in Unity Catalog&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="594" y="140" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c9" value="&lt;font style=&quot;font-size:11px&quot;&gt;Briefing 4&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:15px&quot;&gt;How do things change?&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Code, job settings and data&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="871" y="140" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c10" value="&lt;font style=&quot;font-size:11px&quot;&gt;Briefing 5&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:15px&quot;&gt;What runs on its own?&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Jobs and the identities behind them&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="280" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c11" value="&lt;font style=&quot;font-size:11px&quot;&gt;Briefing 6&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:15px&quot;&gt;What gets recorded?&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Logs, history and evidence&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="317" y="280" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c12" value="&lt;font style=&quot;font-size:11px&quot;&gt;Briefing 7&lt;/font&gt;&lt;br&gt;&lt;b&gt;&lt;font style=&quot;font-size:15px&quot;&gt;What roles exist?&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Built-in roles, permissions and custom roles&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="594" y="280" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c13" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;How to use these&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; Read one briefing at a time, in order. Each stands alone.&lt;br&gt;&amp;bull; &amp;#x27;Recommended practice&amp;#x27; summarizes what Databricks itself publishes. &amp;#x27;Tips and pitfalls&amp;#x27; are the details that most often catch people out.&lt;br&gt;&amp;bull; The questions on each page are for the platform team or the owners of the workloads.&lt;br&gt;&amp;bull; The briefings are generic. They describe how the product works and what is recommended, not how any one organization has set it up." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="450" width="1090" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c14" value="" style="rounded=1;arcSize=20;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="720" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c15" value="Orientation" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="717" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c16" value="" style="rounded=1;arcSize=20;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="168" y="720" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c17" value="Access" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="188" y="717" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c18" value="" style="rounded=1;arcSize=20;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="296" y="720" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c19" value="Change, operations" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="316" y="717" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b1c20" value="Generic briefing based on Databricks documentation and published best practices as of December 2026. Product details change; confirm against current documentation before relying on them." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=9;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="780" width="1090" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="1 What is it?" id="b2">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b2c2" value="DATABRICKS BRIEFING 1 OF 7" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="500" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c3" value="&lt;b&gt;What is it?&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=22;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c4" value="The platform in one picture" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="76" width="1000" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c5" value="" style="line;strokeColor=#B4B2A9;strokeWidth=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="1090" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c6" value="Generic briefing based on Databricks documentation and published best practices as of December 2026. Product details change; confirm against current documentation before relying on them." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=9;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1016" width="1090" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c7" value="&lt;b&gt;Account&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Identities and administrators&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="120" y="140" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c8" value="&lt;b&gt;Workspace&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Code, jobs, compute&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="120" y="240" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b2c7" target="b2c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c10" value="&lt;b&gt;Unity Catalog&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Permissions on data&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="120" y="340" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b2c8" target="b2c10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c12" value="&lt;b&gt;Cloud storage&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Where the data sits&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="120" y="440" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b2c10" target="b2c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c14" value="" style="rounded=1;arcSize=20;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c15" value="Platform level" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c16" value="" style="rounded=1;arcSize=20;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="168" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c17" value="Workload, data" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="188" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c18" value="" style="rounded=1;arcSize=20;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="296" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c19" value="Outside" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="316" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c20" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Familiar equivalent&lt;/font&gt;&lt;/b&gt;&lt;br&gt;A managed database service. Someone else runs the engine and the servers. The customer decides who gets in and what they can do." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="625" width="500" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c21" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Questions to ask&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; Which workspaces exist, and what is each one for?&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; Do workloads run on compute in our cloud account, in Databricks&amp;#x27; account, or both?&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; Which assurance reports do we rely on (Databricks, cloud provider), and who reviews them?" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="712" width="500" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c22" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Where to read more&lt;/font&gt;&lt;/b&gt;&lt;br&gt;Databricks documentation: High-level architecture. Security Best Practices for Databricks (per cloud). Platform administration cheat sheet." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="848" width="500" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c23" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Three things to know&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; Databricks is a managed data platform. It runs on a cloud provider&amp;#x27;s servers and storage, uses open-source engines, and adds its own management, governance and tooling.&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; Four parts matter for controls: the account (identities and administrators), workspaces (where code and jobs run), Unity Catalog (permissions on data) and cloud storage (where the data sits).&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; Responsibility is shared. The cloud provider secures the infrastructure, Databricks secures the platform, and the customer controls configuration and access. Compute can run in the customer&amp;#x27;s cloud account or in Databricks&amp;#x27;, which changes who evidences the infrastructure." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="130" width="560" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c24" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Recommended practice&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; Separate workspaces for development, staging and production.&lt;br&gt;&amp;bull; One metastore per region, with catalogs as the main unit of data isolation.&lt;br&gt;&amp;bull; Build and change the platform through infrastructure as code. Production workspaces are not created by hand.&lt;br&gt;&amp;bull; Use the three resources Databricks publishes: security best practice checklists per cloud, reference Terraform templates with hardened settings, and a Security Analysis Tool that checks a deployment against the checklists.&lt;br&gt;&amp;bull; The security checklist has two tiers, &amp;#x27;most deployments&amp;#x27; and &amp;#x27;highly secure deployments&amp;#x27;. Decide which tier applies before assessing gaps." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="349" width="560" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="b2c25" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Tips and pitfalls&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; Ask early whether workloads use classic compute, serverless, or both. It decides which infrastructure controls are the customer&amp;#x27;s.&lt;br&gt;&amp;bull; Product names change often. Jobs are now &amp;#x27;Lakeflow Jobs&amp;#x27;, bundles were &amp;#x27;Asset Bundles&amp;#x27;, access modes were &amp;#x27;shared&amp;#x27; and &amp;#x27;single user&amp;#x27;. Expect old and new names in the same organization.&lt;br&gt;&amp;bull; Production data should not sit in the legacy DBFS root, which is accessible to all users.&lt;br&gt;&amp;bull; Long-running classic compute should be restarted on a schedule to pick up runtime patches." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="551" width="560" height="190" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="2 Who gets in?" id="b3">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b3c2" value="DATABRICKS BRIEFING 2 OF 7" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="500" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c3" value="&lt;b&gt;Who gets in?&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=22;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c4" value="People, administrators and the routes around sign-in" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="76" width="1000" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c5" value="" style="line;strokeColor=#B4B2A9;strokeWidth=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="1090" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c6" value="Generic briefing based on Databricks documentation and published best practices as of December 2026. Product details change; confirm against current documentation before relying on them." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=9;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1016" width="1090" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c7" value="&lt;b&gt;Identity provider&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Single sign-on, automated sync&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="120" y="140" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c8" value="&lt;b&gt;Account&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Users, groups, administrator roles&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="120" y="240" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b3c7" target="b3c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c10" value="&lt;b&gt;Workspace&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Where people work&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="120" y="340" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b3c8" target="b3c10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c12" value="&lt;b&gt;Access tokens&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Stand in for a user&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="480" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;dashed=1;strokeColor=#D85A30;" edge="1" parent="1" source="b3c12" target="b3c10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c14" value="&lt;b&gt;Service secrets&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;For automation&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;" vertex="1" parent="1">
+          <mxGeometry x="205" y="480" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;dashed=1;strokeColor=#D85A30;" edge="1" parent="1" source="b3c14" target="b3c10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c16" value="&lt;b&gt;Emergency access&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Break-glass accounts&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;" vertex="1" parent="1">
+          <mxGeometry x="370" y="480" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;dashed=1;strokeColor=#D85A30;" edge="1" parent="1" source="b3c16" target="b3c10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c18" value="" style="rounded=1;arcSize=20;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c19" value="Platform level" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c20" value="" style="rounded=1;arcSize=20;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="168" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c21" value="Workload level" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="188" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c22" value="" style="rounded=1;arcSize=20;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="296" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c23" value="Outside" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="316" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c24" value="" style="rounded=1;arcSize=20;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;" vertex="1" parent="1">
+          <mxGeometry x="424" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c25" value="Bypasses sign-in" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="444" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c26" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Familiar equivalent&lt;/font&gt;&lt;/b&gt;&lt;br&gt;Directory groups for access, domain administrators for privilege, and service accounts and break-glass accounts as the exceptions to manage." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="625" width="500" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c27" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Questions to ask&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; How are users and groups provisioned, and can anyone add them directly inside Databricks?&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; Who holds each administrator role, and how often is that reviewed?&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; Who can create access tokens, and how long can a token live?" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="712" width="500" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c28" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Where to read more&lt;/font&gt;&lt;/b&gt;&lt;br&gt;Databricks documentation: Identity best practices. Configure SSO. Monitor and revoke personal access tokens. See briefing 7 for roles." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="832" width="500" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c29" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Three things to know&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; People sign in through the organization&amp;#x27;s identity provider. User accounts and group memberships should be created by automated sync from that provider, not by hand inside Databricks.&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; Three administrator roles hold the power: account admin (everything), workspace admin (one workspace, including all its jobs and compute) and metastore admin (all data permissions). Account admins can assign any of them.&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; Some access never meets the sign-in page: personal access tokens, service principal secrets and emergency access accounts. Each needs its own control." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="130" width="560" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c30" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Recommended practice&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; Single sign-on at account level, covering every workspace, with multi-factor authentication enforced in the identity provider.&lt;br&gt;&amp;bull; Automated sync of users and groups. No users added by hand and no group memberships edited inside Databricks.&lt;br&gt;&amp;bull; A small number of administrators: two or three account admins, with admin roles held by groups where possible.&lt;br&gt;&amp;bull; Separate administrator and day-to-day accounts, or an assumable admin role so that nobody holds standing admin rights.&lt;br&gt;&amp;bull; Restrict what workspace admins can do with the dedicated account setting.&lt;br&gt;&amp;bull; OAuth in preference to personal access tokens. Where tokens are used, a maximum lifetime under 90 days.&lt;br&gt;&amp;bull; Emergency access configured, limited to a few people, and tested." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="316" width="560" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="b3c31" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Tips and pitfalls&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; Workspace admins can add users to the account, so account membership is not controlled by account admins alone.&lt;br&gt;&amp;bull; Deactivating a user blocks their tokens but does not delete them. Revoke tokens explicitly for leavers.&lt;br&gt;&amp;bull; A token lifetime limit applies only to tokens created after it was set. Older long-lived tokens remain.&lt;br&gt;&amp;bull; Service principal secrets can last two years and expire without any warning notice.&lt;br&gt;&amp;bull; SCIM sync covers direct group members only. Access granted through nested groups may not arrive." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="568" width="560" height="207" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="3 Who can touch the data?" id="b4">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b4c2" value="DATABRICKS BRIEFING 3 OF 7" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="500" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c3" value="&lt;b&gt;Who can touch the data?&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=22;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c4" value="Permissions in Unity Catalog" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="76" width="1000" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c5" value="" style="line;strokeColor=#B4B2A9;strokeWidth=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="1090" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c6" value="Generic briefing based on Databricks documentation and published best practices as of December 2026. Product details change; confirm against current documentation before relying on them." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=9;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1016" width="1090" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c7" value="Catalog" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#888780;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="140" width="440" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c8" value="Schema" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#888780;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="85" y="185" width="390" height="235" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c9" value="&lt;b&gt;Table&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;In-scope data&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="110" y="270" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c10" value="&lt;b&gt;Future table&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Covered automatically&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="290" y="270" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c11" value="&lt;b&gt;Grant on a catalog or schema&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Applies to everything inside it&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="110" y="490" width="340" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b4c11" target="b4c7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c13" value="" style="rounded=1;arcSize=20;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c14" value="Data objects" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c15" value="" style="rounded=1;arcSize=20;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="168" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c16" value="A permission" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="188" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c17" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Familiar equivalent&lt;/font&gt;&lt;/b&gt;&lt;br&gt;Database, schema and table permissions in a relational database, granted to directory groups." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="625" width="500" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c18" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Questions to ask&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; Which catalogs and schemas hold in-scope data, and who owns them?&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; Does any individual hold write access to, or ownership of, production data?&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; Does the access listing used for reviews cover all three levels?" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="712" width="500" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c19" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Where to read more&lt;/font&gt;&lt;/b&gt;&lt;br&gt;Databricks documentation: Unity Catalog best practices. Unity Catalog privileges reference. Workspace-catalog binding." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="832" width="500" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c20" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Three things to know&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; Data is organized as catalog, then schema, then table. A permission granted at a higher level applies to everything beneath it, including objects created later.&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; A person&amp;#x27;s real access is the sum of the grants at all three levels, through every group they belong to. Owners of an object can grant access to others.&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; Recommended practice: grants go to groups, production objects are owned by groups, and only service principals can write to production tables." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="130" width="560" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c21" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Recommended practice&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; Grant to groups. Avoid grants made directly to individual users.&lt;br&gt;&amp;bull; Have production objects owned by groups. Creators should hand ownership over.&lt;br&gt;&amp;bull; Reserve write access (MODIFY) on production tables for service principals.&lt;br&gt;&amp;bull; Use ALL PRIVILEGES, MANAGE and ownership sparingly.&lt;br&gt;&amp;bull; Control who can see data with the usage privileges on catalogs and schemas. One schema per team is a common pattern.&lt;br&gt;&amp;bull; Bind production catalogs to production workspaces.&lt;br&gt;&amp;bull; Prefer managed tables. Keep direct access to the underlying storage to a small group, and give everyone else access through tables, not files.&lt;br&gt;&amp;bull; For sensitive columns and rows, use tag-based policies that mask or filter everything carrying a tag." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="283" width="560" height="223" as="geometry" />
+        </mxCell>
+        <mxCell id="b4c22" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Tips and pitfalls&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; A grants listing taken on a table alone can miss access inherited from its schema and catalog.&lt;br&gt;&amp;bull; ALL PRIVILEGES does not include MANAGE, so the right to administer grants has to be reviewed separately.&lt;br&gt;&amp;bull; By default any catalog can be reached from any workspace on the same metastore.&lt;br&gt;&amp;bull; Some default catalogs are more open than purpose-built ones: the workspace catalog and &amp;#x27;main&amp;#x27; give every user entry.&lt;br&gt;&amp;bull; Access to the storage bucket itself goes around Unity Catalog entirely." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="518" width="560" height="174" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="4 How do things change?" id="b5">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b5c2" value="DATABRICKS BRIEFING 4 OF 7" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="500" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c3" value="&lt;b&gt;How do things change?&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=22;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c4" value="Code, job settings and data" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="76" width="1000" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c5" value="" style="line;strokeColor=#B4B2A9;strokeWidth=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="1090" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c6" value="Generic briefing based on Databricks documentation and published best practices as of December 2026. Product details change; confirm against current documentation before relying on them." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=9;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1016" width="1090" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c7" value="&lt;b&gt;Developer&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Works in a development workspace&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c8" value="&lt;b&gt;Source code repository&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Review and approval&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b5c7" target="b5c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c10" value="&lt;b&gt;Deployment pipeline&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Automated, with its own identity&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b5c8" target="b5c10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c12" value="&lt;b&gt;Production&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Code, job settings, data&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="440" width="290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b5c10" target="b5c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c14" value="&lt;b&gt;Direct edit&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;By hand in production&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;" vertex="1" parent="1">
+          <mxGeometry x="360" y="380" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;dashed=1;strokeColor=#D85A30;" edge="1" parent="1" source="b5c14" target="b5c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c16" value="&lt;b&gt;Direct data change&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Made by a person&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;" vertex="1" parent="1">
+          <mxGeometry x="360" y="480" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;dashed=1;strokeColor=#D85A30;" edge="1" parent="1" source="b5c16" target="b5c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c18" value="" style="rounded=1;arcSize=20;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c19" value="In Databricks" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c20" value="" style="rounded=1;arcSize=20;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="168" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c21" value="Outside" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="188" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c22" value="" style="rounded=1;arcSize=20;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;" vertex="1" parent="1">
+          <mxGeometry x="296" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c23" value="Route to test for" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="316" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c24" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Familiar equivalent&lt;/font&gt;&lt;/b&gt;&lt;br&gt;Code promotion through source control and a release pipeline, with direct database updates as the exception that needs approval." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="625" width="500" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c25" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Questions to ask&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; How do code and job settings reach production, and can anyone change them by hand?&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; Is the identity that deploys separate from the identity that jobs run as?&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; How are direct changes to data approved beforehand and detected afterwards?" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="712" width="500" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c26" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Where to read more&lt;/font&gt;&lt;/b&gt;&lt;br&gt;Databricks documentation: Best practices and recommended CI/CD workflows. Declarative Automation Bundles. Work with table history." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="865" width="500" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c27" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Three things to know&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; A change has two parts: the code, and the job settings (schedule, compute, and the identity the job runs as). Both need to be controlled.&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; The controlled path is: develop, review and approve in the source code repository, then deploy to production through an automated pipeline. The approval evidence sits in the repository, not in Databricks.&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; Two routes around it should be tested for: production code or job settings edited by hand, and a person changing table data directly." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="130" width="560" height="157" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c28" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Recommended practice&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; Keep everything in source control, including job definitions, not only the code.&lt;br&gt;&amp;bull; Package code and job settings together as a bundle so one approval covers both. Databricks recommends bundles for deployment.&lt;br&gt;&amp;bull; Deploy to production only through the pipeline, after checks have passed in a staging environment.&lt;br&gt;&amp;bull; Have the pipeline sign in with workload identity federation, which removes the need for a stored secret.&lt;br&gt;&amp;bull; Use separate service principals for deploying and for running jobs.&lt;br&gt;&amp;bull; Give edit rights on production code folders to service principals only.&lt;br&gt;&amp;bull; Label each deployment with its commit identifier so a production change can be traced and rolled back." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="299" width="560" height="223" as="geometry" />
+        </mxCell>
+        <mxCell id="b5c29" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Tips and pitfalls&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; Where only the code is in source control, job settings can change in production with no review.&lt;br&gt;&amp;bull; Workspace admins can change a job&amp;#x27;s owner and run-as identity unless that has been restricted.&lt;br&gt;&amp;bull; A production job that points at a notebook in someone&amp;#x27;s personal folder bypasses the whole path.&lt;br&gt;&amp;bull; Restoring a table to an earlier version is itself a data change and should be in scope for review.&lt;br&gt;&amp;bull; A federation policy is only as tight as the approval gate on the pipeline it trusts." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="535" width="560" height="207" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="5 What runs on its own?" id="b6">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b6c2" value="DATABRICKS BRIEFING 5 OF 7" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="500" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c3" value="&lt;b&gt;What runs on its own?&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=22;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c4" value="Jobs and the identities behind them" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="76" width="1000" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c5" value="" style="line;strokeColor=#B4B2A9;strokeWidth=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="1090" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c6" value="Generic briefing based on Databricks documentation and published best practices as of December 2026. Product details change; confirm against current documentation before relying on them." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=9;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1016" width="1090" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c7" value="&lt;b&gt;Job&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Runs on a schedule&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c8" value="&lt;b&gt;Run-as identity&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Should be a service principal&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="240" width="290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b6c7" target="b6c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c10" value="&lt;b&gt;Production tables&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Changed by the job&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="290" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b6c8" target="b6c10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c12" value="&lt;b&gt;Failure notification&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Only if configured&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;" vertex="1" parent="1">
+          <mxGeometry x="360" y="140" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c13" value="&lt;b&gt;Ticket&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Raised and resolved&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="360" y="240" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b6c7" target="b6c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b6c12" target="b6c13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c16" value="" style="rounded=1;arcSize=20;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c17" value="In Databricks" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c18" value="" style="rounded=1;arcSize=20;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="168" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c19" value="Identity" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="188" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c20" value="" style="rounded=1;arcSize=20;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="296" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c21" value="Outside" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="316" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c22" value="" style="rounded=1;arcSize=20;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontColor=#4A1B0C;" vertex="1" parent="1">
+          <mxGeometry x="424" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c23" value="Often missing" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="444" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c24" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Familiar equivalent&lt;/font&gt;&lt;/b&gt;&lt;br&gt;A scheduled database job running under a service account, with an alert on failure." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="625" width="500" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c25" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Questions to ask&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; What identity does each in-scope job run as?&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; Who can change a job&amp;#x27;s settings, including the identity it runs as?&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; Where do failure alerts go, and who checks that they are still switched on?" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="712" width="500" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c26" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Where to read more&lt;/font&gt;&lt;/b&gt;&lt;br&gt;Databricks documentation: Production job scheduling cheat sheet. Manage identities, permissions and privileges for jobs. Add notifications on a job." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="832" width="500" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c27" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Three things to know&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; A job is a scheduled run of code. It runs as an identity, and that identity&amp;#x27;s permissions decide what data the job can change.&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; That identity should be a service principal, which is Databricks&amp;#x27; equivalent of a service account. By default it is whoever created the job.&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; A job fails silently unless a failure notification has been configured for it." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="130" width="560" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c28" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Recommended practice&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; Run production jobs as service principals, not user accounts.&lt;br&gt;&amp;bull; Restrict who can manage each production job. Those people can change its settings and its run-as identity.&lt;br&gt;&amp;bull; Use job compute or serverless compute for scheduled work, not interactive compute.&lt;br&gt;&amp;bull; For classic compute, use a current long-term-support runtime and restart long-running compute to pick up patches.&lt;br&gt;&amp;bull; Configure failure notifications on every production job, and a duration limit so late or hung runs also alert.&lt;br&gt;&amp;bull; Give each service principal one purpose and a named owner." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="266" width="560" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="b6c29" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Tips and pitfalls&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; A failed task that is retried sends no job-level notification. Use task-level notifications to hear about every failure.&lt;br&gt;&amp;bull; Notifications for skipped and canceled runs can be switched off.&lt;br&gt;&amp;bull; &amp;#x27;Succeeded with failures&amp;#x27; is a real status: some tasks failed while the final ones passed.&lt;br&gt;&amp;bull; The job list in the interface keeps 60 days of run history. Longer periods need the system tables.&lt;br&gt;&amp;bull; One-off runs submitted through the API, and runs started by an outside scheduler, do not appear as jobs.&lt;br&gt;&amp;bull; A service principal used only as a run-as identity needs no secret at all." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="485" width="560" height="207" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="6 What gets recorded?" id="b7">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b7c2" value="DATABRICKS BRIEFING 6 OF 7" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="500" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c3" value="&lt;b&gt;What gets recorded?&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=22;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c4" value="Logs, history and evidence" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="76" width="1000" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c5" value="" style="line;strokeColor=#B4B2A9;strokeWidth=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="1090" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c6" value="Generic briefing based on Databricks documentation and published best practices as of December 2026. Product details change; confirm against current documentation before relying on them." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=9;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1016" width="1090" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c7" value="&lt;b&gt;Activity&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Sign-ins, grants, jobs, data changes&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="120" y="140" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c8" value="&lt;b&gt;System tables&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;365 days by default&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c9" value="&lt;b&gt;Table history&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;30 days by default&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="205" y="300" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c10" value="&lt;b&gt;Access listings&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Snapshot at each review&lt;/font&gt;" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fontSize=12;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="370" y="300" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c11" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b7c7" target="b7c8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c12" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#5F5E5A;" edge="1" parent="1" source="b7c7" target="b7c9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c13" value="" style="rounded=1;arcSize=20;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#26215C;" vertex="1" parent="1">
+          <mxGeometry x="40" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c14" value="Hosted by Databricks" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="60" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c15" value="" style="rounded=1;arcSize=20;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#04342C;" vertex="1" parent="1">
+          <mxGeometry x="168" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c16" value="With the table" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="188" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c17" value="" style="rounded=1;arcSize=20;html=1;fillColor=#F1EFE8;strokeColor=#5F5E5A;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="296" y="590" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c18" value="Not a log" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="316" y="587" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c19" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Familiar equivalent&lt;/font&gt;&lt;/b&gt;&lt;br&gt;Server audit logs plus database change history, with the same need to capture access listings at the time of each review." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="625" width="500" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c20" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Questions to ask&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; Which system tables are enabled, since when, and who can change their retention?&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; Do retention periods cover our review cycles and audit needs?&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; When a query is used as evidence, who runs it and how is completeness shown?" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="712" width="500" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c21" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Where to read more&lt;/font&gt;&lt;/b&gt;&lt;br&gt;Databricks documentation: System tables reference. Audit log reference. Work with table history." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="848" width="500" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c22" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Three things to know&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; System tables are read-only records of activity hosted by Databricks: an audit log of who did what, job run history and data lineage. The audit and job tables keep 365 days by default.&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; Each table also keeps its own change history, showing who changed it, when, and whether a job or a person did it. That history is kept for only 30 days by default.&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; Some things are not recorded unless someone captures them. Who has access today is a current listing, not a log, and detailed command logging is switched off by default." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="130" width="560" height="174" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c23" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Recommended practice&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; Use the audit log system table as the source for audit evidence. It is the route Databricks recommends.&lt;br&gt;&amp;bull; Enable the system tables needed, and control who can read them.&lt;br&gt;&amp;bull; Set retention deliberately. Account admins can change it, so record the setting and who can alter it.&lt;br&gt;&amp;bull; Monitor user behavior through system tables, and monitor the cloud provider&amp;#x27;s own logs alongside.&lt;br&gt;&amp;bull; Turn on verbose audit logging where command-level detail is needed.&lt;br&gt;&amp;bull; Run a configuration checker, such as Databricks&amp;#x27; Security Analysis Tool, to detect drift from the baseline." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="316" width="560" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="b7c24" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Tips and pitfalls&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; A system schema must be enabled before its tables exist. Nothing is available from before that date.&lt;br&gt;&amp;bull; Workspace-level audit events are visible only in that workspace&amp;#x27;s region.&lt;br&gt;&amp;bull; SQL text in some events is hidden unless the reader holds a specific role, so two people can get different results.&lt;br&gt;&amp;bull; Table history (30 days) and time travel (7 days) have separate retention settings.&lt;br&gt;&amp;bull; When a person acts through an assumed role, the audit log records both the person and the role.&lt;br&gt;&amp;bull; Activity carried out directly in the cloud provider never appears in Databricks&amp;#x27; logs." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="570" y="535" width="560" height="223" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="7 What roles exist?" id="b8">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1250" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="b8c2" value="DATABRICKS BRIEFING 7 OF 7" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=10;fontColor=#5F5E5A;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="24" width="500" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="b8c3" value="&lt;b&gt;What roles exist?&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=22;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1000" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="b8c4" value="Built-in roles, permissions, and how custom roles are made" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=12;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="76" width="1000" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="b8c5" value="" style="line;strokeColor=#B4B2A9;strokeWidth=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="1090" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="b8c6" value="Generic briefing based on Databricks documentation and published best practices as of December 2026. Product details change; confirm against current documentation before relying on them." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=9;fontColor=#5F5E5A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1206" width="1090" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="b8c7" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Administrator roles (built in)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;Account admin.&lt;/b&gt; Whole account. Creates workspaces and metastores, manages identities, assigns every other administrator role, and enables system tables.&lt;br&gt;&lt;b&gt;Workspace admin.&lt;/b&gt; One workspace. Manages its users and settings and can manage every job and all compute in it. Always holds workspace access and unrestricted compute creation.&lt;br&gt;&lt;b&gt;Metastore admin (optional).&lt;/b&gt; One metastore. Manages privileges and ownership on all data objects, and creates catalogs and external locations.&lt;br&gt;&lt;b&gt;Billing admin.&lt;/b&gt; Account. Views budgets and manages budget policies.&lt;br&gt;&lt;b&gt;Marketplace admin.&lt;/b&gt; Account. Manages the organization&amp;#x27;s Marketplace provider profile and listings." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="530" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="b8c8" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Delegated management roles&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;Group manager.&lt;/b&gt; Manages a group&amp;#x27;s membership, can delete the group, and can make others managers.&lt;br&gt;&lt;b&gt;Service principal manager.&lt;/b&gt; Manages who holds roles on a service principal. Does not include the right to use it.&lt;br&gt;&lt;b&gt;Service principal user.&lt;/b&gt; Can run jobs as the service principal." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="349" width="530" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="b8c9" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Ownership&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; Every object has exactly one owner, which can be a user, a service principal or a group.&lt;br&gt;&amp;bull; The owner holds every right on the object, can grant access to others, and can delete it.&lt;br&gt;&amp;bull; Treat ownership of production objects as a privileged role. It should sit with a group." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="485" width="530" height="141" as="geometry" />
+        </mxCell>
+        <mxCell id="b8c10" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Questions to ask&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;1.&lt;/b&gt; Who holds each built-in administrator role, and are the roles held by groups?&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; What do the default entitlements give every new user?&lt;br&gt;&lt;b&gt;3.&lt;/b&gt; Which groups act as roles, what has each been granted, and who can change that?" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="638" width="530" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="b8c11" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Entitlements: what a user may do in a workspace&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;Consumer access.&lt;/b&gt; A simplified view for opening dashboards and apps shared with the user.&lt;br&gt;&lt;b&gt;Databricks SQL access.&lt;/b&gt; The SQL editor, queries, dashboards and SQL warehouses.&lt;br&gt;&lt;b&gt;Workspace access.&lt;/b&gt; The full workspace, including notebooks and jobs.&lt;br&gt;&lt;b&gt;Allow unrestricted cluster creation.&lt;/b&gt; Create compute outside any policy. Not given to non-administrators by default.&lt;br&gt;&lt;b&gt;Allow pool creation.&lt;/b&gt; Create instance pools. Can be given to groups only.&lt;br&gt;&lt;b&gt;Default.&lt;/b&gt; The built-in &amp;#x27;users&amp;#x27; group holds workspace access and SQL access unless changed, so every user added to the workspace receives both." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="600" y="130" width="530" height="207" as="geometry" />
+        </mxCell>
+        <mxCell id="b8c12" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Permission levels on workspace objects&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;Jobs.&lt;/b&gt; Can View, Can Manage Run, Is Owner, Can Manage.&lt;br&gt;&lt;b&gt;Notebooks, files and folders.&lt;/b&gt; Can View, Can Run, Can Edit, Can Manage.&lt;br&gt;&lt;b&gt;Compute.&lt;/b&gt; Can Attach To, Can Restart, Can Manage.&lt;br&gt;&amp;bull; The highest level on each object includes changing who else has access." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="600" y="349" width="530" height="108" as="geometry" />
+        </mxCell>
+        <mxCell id="b8c13" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Privileges on data (Unity Catalog)&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;USE CATALOG, USE SCHEMA.&lt;/b&gt; Entry to the container. Needed as well as a data privilege.&lt;br&gt;&lt;b&gt;SELECT.&lt;/b&gt; Read. MODIFY: add, change and delete rows.&lt;br&gt;&lt;b&gt;CREATE privileges.&lt;/b&gt; Add new schemas, tables and other objects.&lt;br&gt;&lt;b&gt;BROWSE.&lt;/b&gt; See that data exists without being able to read it.&lt;br&gt;&lt;b&gt;MANAGE.&lt;/b&gt; Administer grants on the object.&lt;br&gt;&lt;b&gt;ALL PRIVILEGES.&lt;/b&gt; Everything applicable except MANAGE." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="600" y="469" width="530" height="157" as="geometry" />
+        </mxCell>
+        <mxCell id="b8c14" value="&lt;b&gt;&lt;font style=&quot;font-size:13px&quot;&gt;Custom roles&lt;/font&gt;&lt;/b&gt;&lt;br&gt;&amp;bull; There is no custom role definition assembled from individual permissions. A custom role is a group plus whatever is granted to that group: entitlements, object permissions and data privileges.&lt;br&gt;&amp;bull; To create one: create an account-level group, assign it to the workspaces it needs with the right entitlements, grant it the object permissions and data privileges the role requires, and manage its membership in the identity provider.&lt;br&gt;&amp;bull; Assumable roles (a preview feature Databricks calls RBAC). A person or service principal with the Assume permission on a role-group can switch into it. While switched, the role&amp;#x27;s permissions replace their own, only one role is active at a time, anything they create is owned by the role, and the audit log records both the person and the role.&lt;br&gt;&amp;bull; Uses for assumable roles: administrators who hold no standing admin rights and switch into an admin role when needed; exclusive access to a sensitive data set; limiting what an automated agent can reach.&lt;br&gt;&amp;bull; Limits to know: no approval step and no automatic expiry are built in. A role-group used for exclusive access must have no members, because members receive its permissions without switching. Roles also inherit whatever the default &amp;#x27;users&amp;#x27; group has been given.&lt;br&gt;&amp;bull; Databricks suggests a naming prefix such as &amp;#x27;role-&amp;#x27; so role-groups can be told apart from ordinary groups, and one admin role per workspace so that one role does not administer several.&lt;br&gt;&amp;bull; For rules that depend on how sensitive the data is, tag-based policies (attribute-based access control) apply a mask or filter to everything carrying a tag, without a grant per object." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacing=10;fontSize=11;fillColor=#FFFFFF;strokeColor=#B4B2A9;fontColor=#2C2C2A;" vertex="1" parent="1">
+          <mxGeometry x="40" y="779" width="1090" height="289" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
