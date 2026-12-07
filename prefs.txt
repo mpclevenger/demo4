@@ -4,9 +4,9 @@
     "strokeWidth": "1.5", "fontColor": "#1A1A1A", "fontSize": "12"
   },
   "defaultEdgeStyle": {
-    "edgeStyle": "orthogonalEdgeStyle", "rounded": "1", "strokeColor": "#7E5FA6",
+    "edgeStyle": "orthogonalEdgeStyle", "rounded": "1", "strokeColor": "#1F3A5F",
     "strokeWidth": "1.25", "endArrow": "open", "endFill": "0", "endSize": "8",
-    "fontSize": "11", "fontColor": "#5A3F80", "labelBackgroundColor": "#FFFFFF"
+    "fontSize": "11", "fontColor": "#1F3A5F", "labelBackgroundColor": "#FFFFFF"
   },
   "customColorSchemes": [
     [
@@ -18,5 +18,5 @@
     ]
   ],
   "customPresetColors": ["DAE8FC", "6C8EBF", "D5E8D4", "82B366", "E1D5E7", "9673A6",
-                         "D3EEE9", "2D8C7E", "FFE6CC", "D79B00", "7E5FA6", "333333"]
+                         "D3EEE9", "2D8C7E", "FFE6CC", "D79B00", "1F3A5F", "333333"]
 }
