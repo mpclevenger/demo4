@@ -1,3 +1,77 @@
+<#
+.SYNOPSIS
+    Reads roles config JSON files and writes one row per role to a CSV:
+    Source file, Name, Description, Trust policy, Inline policy, Managed policies.
+
+.EXAMPLE
+    powershell -ExecutionPolicy Bypass -File .\Export-RoleReview.ps1 -Path C:\repos\account_settings\global_automation.json
+
+.EXAMPLE
+    powershell -ExecutionPolicy Bypass -File .\Export-RoleReview.ps1 -Path C:\repos\account_settings -OutFile C:\temp\roles.csv
+#>
+param(
+    [Parameter(Mandatory = $true)][string[]]$Path,
+    [string]$OutFile = (Join-Path (Get-Location) "roles.csv")
+)
+
+$ErrorActionPreference = 'Stop'
+
+# Policy documents may be stored as JSON text or as JSON objects; show both as readable JSON
+function Format-Policy($value) {
+    if ($null -eq $value) { return '' }
+    if ($value -is [string]) {
+        if ([string]::IsNullOrWhiteSpace($value)) { return '' }
+        try { $value = $value | ConvertFrom-Json } catch { return $value }
+    }
+    return ($value | ConvertTo-Json -Depth 20)
+}
+
+$files = foreach ($p in $Path) {
+    $item = Get-Item -LiteralPath $p
+    if ($item.PSIsContainer) { Get-ChildItem -LiteralPath $p -Filter *.json -File } else { $item }
+}
+
+$rows = foreach ($f in $files) {
+    $root = Get-Content -LiteralPath $f.FullName -Raw | ConvertFrom-Json
+    # The file is either a list of roles, or an object holding the list
+    $roles = @($root)
+    if ($roles.Count -eq 1 -and -not $roles[0].name) {
+        $roles = @($root.PSObject.Properties.Value | Where-Object { $_ -is [array] } | Select-Object -First 1)
+        $roles = @($roles | ForEach-Object { $_ })
+    }
+    foreach ($r in $roles) {
+        [pscustomobject]@{
+            'Source file'      = $f.Name
+            'Name'             = $r.name
+            'Description'      = $r.description
+            'Trust policy'     = Format-Policy $r.TrustPolicyDocument
+            'Inline policy'    = Format-Policy $r.InlinePolicyDocument
+            'Managed policies' = (@($r.ManagedPolicies) | Where-Object { $_ }) -join "`n"
+        }
+    }
+}
+
+$rows | Export-Csv -Path $OutFile -NoTypeInformation -Encoding UTF8
+Write-Host "Wrote $(@($rows).Count) roles to $OutFile"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 {
   "defaultVertexStyle": {
     "rounded": "1", "arcSize": "12", "fillColor": "#F5F5F5", "strokeColor": "#666666",
