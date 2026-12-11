@@ -10,36 +10,42 @@ questions:
   confidential_data_access:
     question_text: Do members of your team have access to factset confidential data, including client-provided data sets?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD01: value == True
 
   employee_personal_data_access:
     question_text: Do members of your team have access to employee personal data, including PII and HSPI?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD02: value == True
 
   third_party_personal_data_access:
     question_text: Do members of your team have access to personal information for vendors or clients, including PII and HSPI?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD03: value == True
 
   desktop_admin_rights:
     question_text: Do members of your team broadly have administrative rights on their desktops or had these recently?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD04: value == True
 
   nonprod_deploy_access:
     question_text: Do members of your team have the ability to deploy changes to shared, non-production servers?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD05: value == True
 
   eu_client_pct:
     question_text: What percentage of your clients are based in the EU?
     input_type: percentage
+    input_options: []
     risk_drivers:
       RD08: TBD   # was == True on a percentage input
 
@@ -53,6 +59,7 @@ questions:
   consistent_tooling:
     question_text: Does your team use an agreed and consistent set of tooling to deliver daily responsibilities?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD16: value == False
 
@@ -73,48 +80,56 @@ questions:
   release_regions:
     question_text: How many regions must this change be released to?
     input_type: numeric
+    input_options: []
     risk_drivers:
       RD24: value > 1
 
   vendor_resources:
     question_text: How many vendors/third-parties contribute resources to the delivery of your department's primary deliverables?
     input_type: numeric
+    input_options: []
     risk_drivers:
       RD26: value > 0
 
   vendor_datasets_services:
     question_text: How many vendors/third-parties data sets or services are required to deliver your department's primary deliverables?
     input_type: numeric
+    input_options: []
     risk_drivers:
       RD27: value > 0
 
   vendors_relied_on:
     question_text: How many third-party/vendors does your application, product, or service rely on?
     input_type: numeric
+    input_options: []
     risk_drivers:
       RD31: value > 0
 
   regulated_scope:
     question_text: Are team activities or supported products covered by regulations, including SOX, SOC 2, GDPR, and CCPA?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD35: value == True
 
   junior_pct:
     question_text: What percentage of the team is junior with 3 or fewer years in the industry?
     input_type: percentage
+    input_options: []
     risk_drivers:
       RD36: value > 30
 
   internal_dependencies:
     question_text: How many internal teams, applications, or services does your team rely on for day-to-day responsibilities?
     input_type: numeric
+    input_options: []
     risk_drivers:
       RD42: TBD   # incomplete in source
 
   internal_agents_relied_on:
     question_text: How many internally developed agents does your team rely on for day-to-day responsibilities?
     input_type: numeric
+    input_options: []
     risk_drivers:
       RD43: TBD   # incomplete in source
       RD47: value > 0
@@ -129,30 +144,35 @@ questions:
   client_facing_pct:
     question_text: What percentage of your team is client facing?
     input_type: percentage
+    input_options: []
     risk_drivers:
       RD46: value > 0
 
   outputs_affect_clients:
     question_text: Do the outputs of your team directly affect clients (e.g. sales, marketing, client facing apps)?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD48: value == True
 
   dependent_teams:
     question_text: How many internal teams rely on the deliveries of your team?
     input_type: numeric
+    input_options: []
     risk_drivers:
       RD49: value > 0
 
   financial_data_access:
     question_text: Does your team have access to highly sensitive company financial data?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD50: value == True
 
   singular_vendor_dependencies:
     question_text: How many vendor dependencies are singular with no readily available alternative?
     input_type: numeric
+    input_options: []
     risk_drivers:
       RD51: value > 0
 
@@ -166,42 +186,49 @@ questions:
   adequately_staffed:
     question_text: Is your team adequately staffed to produce expected deliverables?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD53: TBD   # source had == True; risk is likely == False
 
   prioritization_maturity:
     question_text: Does your team have a mature prioritization process for team deliveries?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD55: TBD   # source had == True; risk is likely == False
 
   realtime_streaming:
     question_text: Is your team responsible for delivering products that are real-time, consuming, or streaming data continuously?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD57: value == True
 
   trading_activities:
     question_text: Is your team responsible for delivering products that are involved in trading activities, including order management and routing?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD58: value == True
 
   client_provided_datasets:
     question_text: Do your team's processes or products rely on client-provided datasets, including orders and portfolio holdings?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD59: value == True
 
   immature_apps_pct:
     question_text: What percentage of your applications or services are immature?
     input_type: percentage
+    input_options: []
     risk_drivers:
       RD62: TBD   # incomplete in source
 
   multi_location_data:
     question_text: Is the underlying data for your applications or services stored and/or processed in multiple locations, including a data lake (e.g. Databricks)?
     input_type: boolean
+    input_options: []
     risk_drivers:
       RD67: value == True
 
