@@ -1,6 +1,5 @@
-# drivers.yaml
-# Every risk driver. A trigger reads inputs by id with get('Qnn'); several drivers can share one input.
-# trigger: TBD means the original trigger was incomplete or did not fit the input type.
+# risk_driver_inventory.yaml
+# The list of risk drivers. No questions or logic here; scoring lives in risk_driver_scoring.yaml.
 # weight is optional and only affects a risk's likelihood percentage (engine side).
 
 tag_universe:
@@ -24,367 +23,250 @@ tag_universe:
   - Regulatory
   - Dependencies
 
-drivers:
+risk_drivers:
   RD01:
     description: Access to confidential data
     tags: [Data, Access]
     applicable_business_processes: [all]
-    trigger: get('Q01') == True
-    rationale: Team has access to company confidential data or client provided data sets.
 
   RD02:
     description: Access to employee personal data
     tags: [Data, Access, Regulatory]
     applicable_business_processes: [all]
-    trigger: get('Q02') == True
-    rationale: ""
-
 
   RD03:
     description: Access to third party personal data
     tags: [Data, Access, Regulatory]
     applicable_business_processes: [all]
-    trigger: get('Q03') == True
-    rationale: ""
 
   RD04:
     description: Administrative rights on desktops
     tags: [Access, Administration]
-    trigger: get('Q04') == True
-    rationale: ""
 
   RD05:
     description: Ability to deploy to shared non-production servers
     tags: [Access, Administration]
-    trigger: get('Q05') == True
-    rationale: ""
 
   RD06:
     description: Ability to deploy to production servers
     tags: [Access, Administration]
-    trigger: get('Q06') == True
-    rationale: ""
 
   RD07:
     description: Agent development
     tags: [AI, Development]
-    trigger: get('Q07') == True
-    rationale: ""
 
   RD08:
     description: Clients based in the EU
     tags: [Client, Regulatory]
-    trigger: TBD               # was == True on a percentage input
-    rationale: ""
+
+  RD09:
+    description: ""   # description not in the files provided
+    tags: []
 
   RD10:
     description: Team members capable of scripting
     tags: [Development]
-    trigger: TBD               # was == True on a percentage input
-    rationale: ""
 
   RD11:
     description: Diversity of running process types
     tags: [Infrastructure]
-    trigger: get('Q11') != 'Minimal diversity'
-    rationale: ""
 
   RD12:
     description: EU team members managed from outside the EU
     tags: [Organization, Regulatory]
-    trigger: get('Q12') == True
-    rationale: ""
 
   RD13:
     description: High frequency of change
     tags: [Execution]
-    trigger: TBD               # was Weekly / Multiple times per Week / Daily; with data, e.g. to_int(get('Q13')) >= 4 for weekly or more
-    rationale: ""
 
   RD14:
     description: On-premise or hybrid hosting
     tags: [Infrastructure]
-    trigger: get('Q14') == True
-    rationale: ""
 
   RD15:
     description: Immature change process
     tags: [Execution]
-    trigger: TBD               # was == True on a maturity question; with data, a threshold on % of changes without change control
-    rationale: ""
 
   RD16:
     description: No agreed and consistent set of tooling
     tags: [Technology]
-    trigger: get('Q16') == False
-    rationale: ""
 
   RD17:
     description: Large number of running processes
     tags: [Operations]
-    trigger: to_int(get('Q17')) >= 20
-    rationale: ""
+
   RD18:
     description: Large percentage of systems at or near end of life
     tags: []
-    trigger: to_int(get('Q18')) > 20
-    rationale: ""
 
   RD19:
-    description: Large number of running processes (duplicate of RD17)
+    description: Large number of running processes (duplicate of RD17)   # duplicate of RD17 (same question, same threshold); consider removing
     tags: []
-    trigger: to_int(get('Q17')) >= 20   # TODO: same question and threshold as RD17; keep one
-    rationale: ""
 
   RD20:
     description: Average team size (inclusive of consultants)
     tags: []
-    trigger: TBD               # was == True on a numeric input
-    rationale: ""
 
   RD21:
     description: Legacy languages in codebase
     tags: []
-    trigger: to_int(get('Q21')) >= 30
-    rationale: ""
 
   RD22:
     description: Broad access to performance data
     tags: []
-    trigger: get('Q22') == 'Broad'
-    rationale: ""
 
   RD23:
     description: Manual release process
     tags: []
-    trigger: get('Q23') in ['Manual', 'Semi-Automated']
-    rationale: ""
 
   RD24:
     description: Multi-region releases
     tags: []
-    trigger: to_int(get('Q24')) > 1
-    rationale: ""
 
   RD25:
     description: Multiple teams contribute to deliverables
     tags: []
-    trigger: to_int(get('Q25')) > 1
-    rationale: ""
 
   RD26:
     description: Vendors contribute resources
     tags: []
-    trigger: to_int(get('Q26')) > 0
-    rationale: ""
 
   RD27:
     description: Vendor data sets or services required
     tags: []
-    trigger: to_int(get('Q27')) > 0
-    rationale: ""
 
   RD28:
     description: On-premise hosting
     tags: []
-    trigger: TBD               # was to_int(get('RD28')) > 0 on the hosting model question (Q09)
-    rationale: ""
 
   RD31:
     description: Reliance on third parties or vendors
     tags: []
-    trigger: to_int(get('Q31')) > 0
-    rationale: ""
 
   RD32:
     description: Small number of running processes
     tags: []
-    trigger: to_int(get('Q17')) < 20
-    rationale: ""
 
   RD33:
     description: Average team size
     tags: []
-    trigger: TBD               # incomplete in source
-    rationale: ""
 
   RD34:
     description: Team members based in the EU
     tags: []
-    trigger: TBD               # incomplete in source
-    rationale: ""
 
   RD35:
     description: Regulated activities or products
     tags: []
-    trigger: get('Q35') == True
-    rationale: ""
 
   RD36:
     description: Junior team members
     tags: []
-    trigger: to_int(get('Q36')) > 30
-    rationale: ""
 
   RD37:
     description: Long-tenured team members
     tags: []
-    trigger: TBD               # incomplete in source; pointed at RD27
-    rationale: ""
 
   RD38:
     description: New to current role
     tags: []
-    trigger: TBD               # was == True on a percentage input
-    rationale: ""
 
   RD39:
     description: AI tool use in day-to-day work
     tags: [AI]
-    trigger: TBD               # source said "broadly used or mixed adoption"; data input is a percentage
-    rationale: ""
 
   RD42:
     description: Reliance on internal teams, applications or services
     tags: []
-    trigger: TBD               # incomplete in source
-    rationale: ""
 
   RD43:
     description: Reliance on internally developed agents
     tags: [AI]
-    trigger: TBD               # incomplete in source
-    rationale: ""
 
   RD45:
     description: Dataset volume varies with external factors
     tags: []
-    trigger: get('Q45') != 'No variation'
-    rationale: ""
 
   RD46:
     description: Client facing team members
     tags: [Client]
-    trigger: to_int(get('Q46')) > 0
-    rationale: ""
 
   RD47:
     description: Reliance on internally developed agents (count above zero)
     tags: [AI]
-    trigger: to_int(get('Q43')) > 0
-    rationale: ""
 
   RD48:
     description: Outputs directly affect clients
     tags: [Client]
-    trigger: get('Q48') == True
-    rationale: ""
 
   RD49:
     description: Other teams rely on our deliveries
     tags: []
-    trigger: to_int(get('Q49')) > 0
-    rationale: ""
 
   RD50:
     description: Access to sensitive company financial data
     tags: [Data, Access]
-    trigger: get('Q50') == True
-    rationale: ""
 
   RD51:
     description: Singular vendor dependencies
     tags: [Vendor/Third Party]
-    trigger: to_int(get('Q51')) > 0
-    rationale: ""
 
   RD52:
     description: Diverse, non-standard deliveries
     tags: []
-    trigger: TBD               # options not in the files provided
-    rationale: ""
 
   RD53:
     description: Not adequately staffed
     tags: [Resourcing]
-    trigger: TBD               # source had == True; risk is likely == False
-    rationale: ""
 
   RD54:
     description: More than 10% of work goes overdue
     tags: []
-    trigger: to_int(get('Q54')) > 10
-    rationale: ""
 
   RD55:
     description: Immature prioritization process
     tags: []
-    trigger: TBD               # source had == True; risk is likely == False
-    rationale: ""
 
   RD56:
     description: New to the firm within the past year
     tags: []
-    trigger: TBD               # incomplete in source
-    rationale: ""
 
   RD57:
     description: Real-time or streaming products
     tags: [Real-Time]
-    trigger: get('Q57') == True
-    rationale: ""
 
   RD58:
     description: Trading activities
     tags: [Trading]
-    trigger: get('Q58') == True
-    rationale: ""
 
   RD59:
     description: Relies on client-provided datasets
     tags: [Client, Data]
-    trigger: get('Q59') == True
-    rationale: ""
 
   RD60:
     description: Large organization
     tags: []
-    trigger: to_int(get('Q60')) >= 50
-    rationale: ""
 
   RD61:
     description: Small organization
     tags: []
-    trigger: to_int(get('Q60')) <= 30
-    rationale: ""
 
   RD62:
     description: Immature applications or services
     tags: []
-    trigger: TBD               # incomplete in source
-    rationale: ""
 
   RD64:
     description: Contingent staff dependencies
     tags: [Resourcing]
-    trigger: TBD               # incomplete in source
-    rationale: ""
 
   RD65:
     description: End of life software dependencies
     tags: [Dependencies]
-    trigger: to_int(get('Q65')) > 1
-    rationale: ""
 
   RD66:
     description: Internet-accessible applications or services
     tags: []
-    trigger: get('Q66') == True
-    rationale: ""
 
   RD67:
     description: Data stored or processed in multiple locations
     tags: [Data]
-    trigger: get('Q67') == True
-    rationale: ""
-

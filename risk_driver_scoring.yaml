@@ -1,0 +1,379 @@
+# risk_driver_scoring.yaml
+# How each risk driver is scored. Two sections:
+#   questions - asked of each team in the questionnaire
+#   data      - calculated from the data each month and shown read-only to reviewers
+# Each entry is tagged to the risk drivers it scores, with the rule for each (value = the answer or the calculated value).
+# To move a question to data: remove it from questions and add a data entry tagged to the same drivers.
+# Rule TBD means the original trigger was incomplete or did not fit the answer type.
+
+questions:
+  confidential_data_access:
+    question_text: Do members of your team have access to factset confidential data, including client-provided data sets?
+    input_type: boolean
+    risk_drivers:
+      RD01: value == True
+
+  employee_personal_data_access:
+    question_text: Do members of your team have access to employee personal data, including PII and HSPI?
+    input_type: boolean
+    risk_drivers:
+      RD02: value == True
+
+  third_party_personal_data_access:
+    question_text: Do members of your team have access to personal information for vendors or clients, including PII and HSPI?
+    input_type: boolean
+    risk_drivers:
+      RD03: value == True
+
+  desktop_admin_rights:
+    question_text: Do members of your team broadly have administrative rights on their desktops or had these recently?
+    input_type: boolean
+    risk_drivers:
+      RD04: value == True
+
+  nonprod_deploy_access:
+    question_text: Do members of your team have the ability to deploy changes to shared, non-production servers?
+    input_type: boolean
+    risk_drivers:
+      RD05: value == True
+
+  eu_client_pct:
+    question_text: What percentage of your clients are based in the EU?
+    input_type: percentage
+    risk_drivers:
+      RD08: TBD   # was == True on a percentage input
+
+  hosting_architecture_diversity:
+    question_text: For hosted technology services that underpin a critical application or product, how diverse are the architectures and hosting models?
+    input_type: multiple_choice
+    input_options: [Minimal diversity, Medium diversity, High diversity]
+    risk_drivers:
+      RD11: value != 'Minimal diversity'
+
+  consistent_tooling:
+    question_text: Does your team use an agreed and consistent set of tooling to deliver daily responsibilities?
+    input_type: boolean
+    risk_drivers:
+      RD16: value == False
+
+  performance_data_access:
+    question_text: What access do employees have to view the performance data of team members and peers?
+    input_type: multiple_choice
+    input_options: [Broad]   # TODO: other options not in the files provided
+    risk_drivers:
+      RD22: value == 'Broad'
+
+  release_automation:
+    question_text: Degree of automation in your release process for application and/or configuration changes
+    input_type: multiple_choice
+    input_options: [Manual, Semi-Automated]   # TODO: confirm full option list
+    risk_drivers:
+      RD23: value in ['Manual', 'Semi-Automated']
+
+  release_regions:
+    question_text: How many regions must this change be released to?
+    input_type: numeric
+    risk_drivers:
+      RD24: value > 1
+
+  vendor_resources:
+    question_text: How many vendors/third-parties contribute resources to the delivery of your department's primary deliverables?
+    input_type: numeric
+    risk_drivers:
+      RD26: value > 0
+
+  vendor_datasets_services:
+    question_text: How many vendors/third-parties data sets or services are required to deliver your department's primary deliverables?
+    input_type: numeric
+    risk_drivers:
+      RD27: value > 0
+
+  vendors_relied_on:
+    question_text: How many third-party/vendors does your application, product, or service rely on?
+    input_type: numeric
+    risk_drivers:
+      RD31: value > 0
+
+  regulated_scope:
+    question_text: Are team activities or supported products covered by regulations, including SOX, SOC 2, GDPR, and CCPA?
+    input_type: boolean
+    risk_drivers:
+      RD35: value == True
+
+  junior_pct:
+    question_text: What percentage of the team is junior with 3 or fewer years in the industry?
+    input_type: percentage
+    risk_drivers:
+      RD36: value > 30
+
+  internal_dependencies:
+    question_text: How many internal teams, applications, or services does your team rely on for day-to-day responsibilities?
+    input_type: numeric
+    risk_drivers:
+      RD42: TBD   # incomplete in source
+
+  internal_agents_relied_on:
+    question_text: How many internally developed agents does your team rely on for day-to-day responsibilities?
+    input_type: numeric
+    risk_drivers:
+      RD43: TBD   # incomplete in source
+      RD47: value > 0
+
+  dataset_variability:
+    question_text: Do datasets ingested by your team vary greatly based on external factors such as busy markets?
+    input_type: multiple_choice
+    input_options: [No variation]   # TODO: other options not in the files provided
+    risk_drivers:
+      RD45: value != 'No variation'
+
+  client_facing_pct:
+    question_text: What percentage of your team is client facing?
+    input_type: percentage
+    risk_drivers:
+      RD46: value > 0
+
+  outputs_affect_clients:
+    question_text: Do the outputs of your team directly affect clients (e.g. sales, marketing, client facing apps)?
+    input_type: boolean
+    risk_drivers:
+      RD48: value == True
+
+  dependent_teams:
+    question_text: How many internal teams rely on the deliveries of your team?
+    input_type: numeric
+    risk_drivers:
+      RD49: value > 0
+
+  financial_data_access:
+    question_text: Does your team have access to highly sensitive company financial data?
+    input_type: boolean
+    risk_drivers:
+      RD50: value == True
+
+  singular_vendor_dependencies:
+    question_text: How many vendor dependencies are singular with no readily available alternative?
+    input_type: numeric
+    risk_drivers:
+      RD51: value > 0
+
+  delivery_diversity:
+    question_text: Are the deliveries of your team standardized or are they very diverse based on internal stakeholder or client needs?
+    input_type: multiple_choice
+    input_options: []   # TODO: options not in the files provided
+    risk_drivers:
+      RD52: TBD   # options not in the files provided
+
+  adequately_staffed:
+    question_text: Is your team adequately staffed to produce expected deliverables?
+    input_type: boolean
+    risk_drivers:
+      RD53: TBD   # source had == True; risk is likely == False
+
+  prioritization_maturity:
+    question_text: Does your team have a mature prioritization process for team deliveries?
+    input_type: boolean
+    risk_drivers:
+      RD55: TBD   # source had == True; risk is likely == False
+
+  realtime_streaming:
+    question_text: Is your team responsible for delivering products that are real-time, consuming, or streaming data continuously?
+    input_type: boolean
+    risk_drivers:
+      RD57: value == True
+
+  trading_activities:
+    question_text: Is your team responsible for delivering products that are involved in trading activities, including order management and routing?
+    input_type: boolean
+    risk_drivers:
+      RD58: value == True
+
+  client_provided_datasets:
+    question_text: Do your team's processes or products rely on client-provided datasets, including orders and portfolio holdings?
+    input_type: boolean
+    risk_drivers:
+      RD59: value == True
+
+  immature_apps_pct:
+    question_text: What percentage of your applications or services are immature?
+    input_type: percentage
+    risk_drivers:
+      RD62: TBD   # incomplete in source
+
+  multi_location_data:
+    question_text: Is the underlying data for your applications or services stored and/or processed in multiple locations, including a data lake (e.g. Databricks)?
+    input_type: boolean
+    risk_drivers:
+      RD67: value == True
+
+data:
+  team_has_production_changes:
+    metric: team has >= 1 change in the month (change file, by l4_leader)   # TODO: confirm the change file covers production only
+    value_type: boolean
+    metric_sql: metrics/team_has_production_changes.sql
+    risk_drivers:
+      RD06: value == True
+
+  uses_agent_frameworks:
+    metric: team has >= 1 repo with a dependency on the agent framework list (GHES dependencies)
+    value_type: boolean
+    metric_sql: metrics/uses_agent_frameworks.sql
+    risk_drivers:
+      RD07: value == True
+
+  onprem_asset_pct:
+    metric: team's on-prem assets / team's assets (vulnerabilities, by l4org)
+    value_type: percentage   # TODO: question was a choice; data gives % on-prem
+    metric_sql: metrics/onprem_asset_pct.sql
+    risk_drivers:
+      RD09: TBD   # driver not in the files provided; question used by another driver
+      RD28: TBD   # original rule was > 0 on the hosting model question; set a % threshold
+
+  commit_author_pct:
+    metric: team members who authored >= 1 commit / headcount (GHES commits, last 50 per repo; a lower bound)
+    value_type: percentage
+    metric_sql: metrics/commit_author_pct.sql
+    risk_drivers:
+      RD10: TBD   # was == True on a percentage input
+
+  eu_members_with_non_eu_manager:
+    metric: team has >= 1 EU-based member whose manager's country is outside the EU (Workday)
+    value_type: boolean
+    metric_sql: metrics/eu_members_with_non_eu_manager.sql
+    risk_drivers:
+      RD12: value == True
+
+  changes_per_month:
+    metric: changes in the month (change file, by l4_leader)
+    value_type: numeric   # question offered Weekly / Multiple times per Week / Daily; data gives a count
+    metric_sql: metrics/changes_per_month.sql
+    risk_drivers:
+      RD13: TBD   # was Weekly / Multiple times per Week / Daily; with data, e.g. value >= 4 for weekly or more
+
+  has_onprem_assets:
+    metric: team has >= 1 on-prem asset (vulnerabilities, by l4org)
+    value_type: boolean
+    metric_sql: metrics/has_onprem_assets.sql
+    risk_drivers:
+      RD14: value == True
+
+  no_change_control_pct:
+    metric: "changes with change_type = \"Did not use any change control\" / team's changes in the month (change file)"
+    value_type: percentage
+    metric_sql: metrics/no_change_control_pct.sql
+    risk_drivers:
+      RD15: TBD   # was == True on a maturity question; with data, a threshold on % of changes without change control
+
+  app_services_owned:
+    metric: count of app services the team owns (Backstage service owner -> PERSON -> team)
+    value_type: numeric
+    metric_sql: metrics/app_services_owned.sql
+    risk_drivers:
+      RD17: value >= 20
+      RD19: value >= 20   # TODO: same question and threshold as RD17; keep one
+      RD32: value < 20
+
+  eol_asset_pct:
+    metric: team's assets with end_of_life = true or end_of_life_timestamp <= month end + 12 months / team's assets (vulnerabilities)
+    value_type: percentage
+    metric_sql: metrics/eol_asset_pct.sql
+    risk_drivers:
+      RD18: value > 20
+
+  avg_team_size_incl_contractors:
+    metric: average direct reports per manager in the L4 org, contractors included (Workday)
+    value_type: numeric
+    metric_sql: metrics/avg_team_size_incl_contractors.sql
+    risk_drivers:
+      RD20: TBD   # was == True on a numeric input
+
+  legacy_language_pct:
+    metric: legacy-language bytes / all language bytes across the team's repos (GHES languages + legacy language list)
+    value_type: percentage
+    metric_sql: metrics/legacy_language_pct.sql
+    risk_drivers:
+      RD21: value >= 30
+
+  contributing_teams:
+    metric: distinct teams of commit authors on the team's repos (GHES commits -> PERSON -> team)
+    value_type: numeric
+    metric_sql: metrics/contributing_teams.sql
+    risk_drivers:
+      RD25: value > 1
+
+  avg_team_size_employees:
+    metric: average direct reports per manager in the L4 org, employees only (Workday)   # TODO: or merge with avg_team_size_incl_contractors
+    value_type: numeric
+    metric_sql: metrics/avg_team_size_employees.sql
+    risk_drivers:
+      RD33: TBD   # incomplete in source
+
+  eu_member_pct:
+    metric: team members with country in EU list / headcount (Workday)
+    value_type: percentage
+    metric_sql: metrics/eu_member_pct.sql
+    risk_drivers:
+      RD34: TBD   # incomplete in source
+
+  tenure_10y_plus_pct:
+    metric: team members with time with company >= 10 years / headcount (Workday)
+    value_type: percentage
+    metric_sql: metrics/tenure_10y_plus_pct.sql
+    risk_drivers:
+      RD37: TBD   # incomplete in source; pointed at RD27
+
+  new_in_role_pct:
+    metric: team members with time in job < 2 years / headcount (Workday)
+    value_type: percentage
+    metric_sql: metrics/new_in_role_pct.sql
+    risk_drivers:
+      RD38: TBD   # was == True on a percentage input
+
+  ai_marked_commit_pct:
+    metric: commits by team members with an AI marker / commits by team members (GHES commits, last 50 per repo)
+    value_type: percentage   # TODO: question was a choice (broadly used / mixed adoption); data gives %
+    metric_sql: metrics/ai_marked_commit_pct.sql
+    risk_drivers:
+      RD39: TBD   # source said "broadly used or mixed adoption"; data input is a percentage
+
+  overdue_work_pct:
+    metric: open items past ETA or due date / open items assigned to the team (action items, Jira)
+    value_type: percentage
+    metric_sql: metrics/overdue_work_pct.sql
+    risk_drivers:
+      RD54: value > 10
+
+  new_to_firm_count:
+    metric: team members with time with company < 1 year (Workday)
+    value_type: numeric
+    metric_sql: metrics/new_to_firm_count.sql
+    risk_drivers:
+      RD56: TBD   # incomplete in source
+
+  headcount:
+    metric: headcount of the L4 org, contractors included (Workday)
+    value_type: numeric
+    metric_sql: metrics/headcount.sql
+    risk_drivers:
+      RD60: value >= 50
+      RD61: value <= 30
+
+  contractor_pct:
+    metric: contractors / headcount (Workday)
+    value_type: percentage
+    metric_sql: metrics/contractor_pct.sql
+    risk_drivers:
+      RD64: TBD   # incomplete in source
+
+  outdated_component_count:
+    metric: distinct outdated components (fixed_version present) on the team's assets (vulnerabilities)
+    value_type: numeric
+    metric_sql: metrics/outdated_component_count.sql
+    risk_drivers:
+      RD65: value > 1
+
+  has_internet_exposed_assets:
+    metric: team has >= 1 asset with external_exposure = true (vulnerabilities)
+    value_type: boolean
+    metric_sql: metrics/has_internet_exposed_assets.sql
+    risk_drivers:
+      RD66: value == True
