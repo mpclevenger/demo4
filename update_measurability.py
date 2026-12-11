@@ -62,20 +62,21 @@ def main():
         "Calculations are per team (L4 leader) per snapshot month. Drivers assessed with a question have no "
         "calculation until a data source exists.",
         "",
-        "| RD | Driver | Scored by | Assessed with | Rule | Calculation (per team, per month) |",
-        "|---|---|---|---|---|---|",
+        "| RD | Driver | Question | Scored by | Assessed with | Rule | Calculation (per team, per month) |",
+        "|---|---|---|---|---|---|---|",
     ]
     for rd in sorted(inventory, key=rd_number):
         description = (inventory[rd] or {}).get("description")
         if rd not in scored_by:
             problems.append(f"{rd}: not tagged to any scoring item")
-            rows.append(f"| {rd} | {cell(description)} | | | | |")
+            rows.append(f"| {rd} | {cell(description)} | | | | | |")
             continue
         item, entry, rules = scored_by[rd]
         mode = entry.get("assess_with")
         rule = rules.get("data_rule") if mode == "data" else rules.get("question_rule")
         calculation = ((entry.get("data") or {}).get("metric")) if mode == "data" else ""
-        rows.append(f"| {rd} | {cell(description)} | {cell(item)} | {cell(mode)} | {cell(rule)} | {cell(calculation)} |")
+        question = (entry.get("question") or {}).get("text")
+        rows.append(f"| {rd} | {cell(description)} | {cell(question)} | {cell(item)} | {cell(mode)} | {cell(rule)} | {cell(calculation)} |")
 
     OUTPUT_FILE.write_text("\n".join(rows) + "\n", encoding="utf-8")
     print(f"Wrote {OUTPUT_FILE.name}: {len(inventory)} drivers, {len(scoring)} scoring items.")
