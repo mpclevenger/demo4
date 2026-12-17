@@ -48,3 +48,16 @@ not run the script; I will run it.
 
 Finish with the command to test each call with -Sample, and a list of anything
 you were unsure about.
+
+Step 3. Do not build this yet. Propose the output tables for the dataset,
+based on how this Backstage instance actually structures its data. I expect
+roughly: applications, application services, dependencies (one row per
+"A relies on B" pair), teams, team members, repos, and assets. Tell me:
+- how this instance distinguishes an application from an application service
+  (which kind, type, or field)
+- for each table: what one row represents, the unique key column, the columns
+  that link it to the other tables, and which raw output file it is built from
+- whether repos, assets, and dependencies attach to the application or to the
+  application service
+- any table I listed that the data cannot support, and any I am missing
+Wait for my approval before writing code for these tables.
