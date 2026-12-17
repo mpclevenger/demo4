@@ -1,0 +1,50 @@
+I am building a golden source dataset of our applications from Backstage. It
+will act as our interim CMDB and later be joined to other datasets (GitHub,
+network traffic logs). Scope: every record in Backstage.
+
+Use two sources, and only these:
+- The existing code in this folder, as a working example of how to call this
+  API correctly (base paths, auth header, paging, parameters). Do not copy its
+  outputs or limit yourself to what it pulls.
+- The API documentation at [URL or file path], as the reference for which
+  endpoints and fields exist.
+
+Do not invent endpoints, parameters, or field names. Every call you write must
+trace to the documentation or to a call in the existing code. If the two
+disagree, follow the existing code (it is known to work) and tell me.
+
+What I need per application:
+1. Identity: stable app ID and app name.
+2. Owner: owning team, and the members of each team.
+3. Code: repos mapped to the app.
+4. Hosting: on-prem vs cloud, and the assets it runs on.
+5. Dependencies: which other apps, services, APIs, or resources it relies on,
+   and who owns each. Most important item. I need to see dependencies that
+   cross team boundaries.
+6. Labels: criticality or BCP tier, SOX in-scope flag, lifecycle status, data
+   sensitivity.
+7. Join keys for other datasets: repo full name, hostnames, IP addresses, DNS
+   names, AWS account IDs, and any other unique IDs.
+
+Step 1. Give me a table mapping each item above to the endpoint and JSON path
+that supplies it, with the source (doc section, or file:line in the existing
+code). Mark any item you cannot find as "not found". Do not guess a substitute.
+
+Step 2. Write one PowerShell script (Windows PowerShell 5.1, no extra modules)
+as a new file outside the existing repo. Do not modify the existing code. Do
+not run the script; I will run it.
+- Base URL from $env:BACKSTAGE_URL, token from $env:BACKSTAGE_TOKEN. No
+  hardcoded hosts or secrets.
+- GET requests only.
+- One function per call, with a comment citing its source.
+- -Call <name> runs one call, -Call All runs every call.
+- -Sample fetches only the first record so I can test each call. Without it,
+  page through everything.
+- Each call saves its raw response to .\output\<callname>.json. No flattening
+  or CSVs yet.
+- One status line per call: name, URL, HTTP status, record count, output file.
+  On error, print it and continue.
+- Simple and commented, maintainable by a non-developer.
+
+Finish with the command to test each call with -Sample, and a list of anything
+you were unsure about.
