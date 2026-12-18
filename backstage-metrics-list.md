@@ -1,67 +1,123 @@
-# Backstage data: metrics and insights list
+"""Pull incidents and their action items from the incident API.
 
-A running list of what can be calculated from the two APIs. Field and call details are in `backstage-api-cheatsheet.md`.
+Outputs (in OUT_DIR, stamped with today's date):
+  incidents_raw_<date>.jsonl   raw by-id responses, one incident per line
+  incident_<date>.csv          one row per incident
+  action_item_<date>.csv       one row per action item
+"""
+import csv
+import json
+import os
+import sys
+from datetime import date
+from urllib import error, parse, request
 
-## Inventory
+# ---- Settings you may need to change -------------------------------------
+BASE_URL = "https://<host>"          # no trailing slash
+FROM_DATE = "2026-01-01"             # last-modified window start (yyyy-MM-dd)
+TO_DATE = date.today().isoformat()   # last-modified window end (inclusive)
+FIRST_PAGE = 1                       # change to 0 if the API counts from 0
+ROWS_PER_PAGE = 1000
+OUT_DIR = "incident_pulls"
+# ---------------------------------------------------------------------------
 
-| Metric or insight | Built from |
-|---|---|
-| Number of applications, by status (confirmed, proposed, obsolete) | `/applications`: `status` |
-| Number of application services per application | `/applications`: `applicationServices` |
-| Applications and services per team | `/applications`: `org_hierarchy` |
-| Share of applications not yet reviewed (proposed) | `/applications`: `status` |
-| Applications in one API but not the other | `/applications` `id` vs catalog `metadata.name` |
+API_KEY = os.environ.get("INCIDENT_API_KEY")
+TODAY = date.today().isoformat()
 
-## Ownership
 
-| Metric or insight | Built from |
-|---|---|
-| Applications and services with no owner recorded | Catalog `spec.owner` |
-| Owner type: AD group vs GitHub team | Catalog `spec.owner` prefix |
-| Applications worked on by more than one team | Service `owner` differs from application `owner` |
-| Services with no parent application recorded | Catalog `spec.domain` |
-| Applications with no org hierarchy | `org_hierarchy` missing |
+def get(path, params):
+    url = f"{BASE_URL}{path}?{parse.urlencode(params)}"
+    req = request.Request(url, headers={"X-API-KEY": API_KEY})
+    try:
+        with request.urlopen(req, timeout=60) as resp:
+            return json.load(resp)
+    except error.HTTPError as e:
+        sys.exit(f"HTTP {e.code} from {url}")
+    except error.URLError as e:
+        sys.exit(f"Could not reach {url}: {e.reason}")
 
-## Code
 
-| Metric or insight | Built from |
-|---|---|
-| Services with no main repo | `primaryRepo` missing |
-| Number of repos per service and per team | `/coverage?type=github-repository` |
-| Repos mapped to a service that are not its main repo | Coverage repos vs `primaryRepo` |
-| Repos with no confirmed application mapping | `is_confirmed_mapping` false, or `application` null |
+def pull_incident_list():
+    items, page, fetched = [], FIRST_PAGE, 0
+    while True:
+        r = get("/api/public/incident/incidents", {
+            "lastModifiedFromDate": FROM_DATE,
+            "lastModifiedToDate": TO_DATE,
+            "pageNumber": page,
+            "rowsperpage": ROWS_PER_PAGE,
+        })
+        items += r["items"]
+        fetched += 1
+        page += 1
+        if fetched >= r["pagination"]["totalPages"]:
+            break
+    total = r["pagination"]["totalRows"]
+    if len(items) != total:
+        sys.exit(f"Incomplete list: pulled {len(items)} of {total}. "
+                 "Check FIRST_PAGE.")
+    return items
 
-## Hosting and infrastructure (needs the other coverage type names)
 
-| Metric or insight | Built from |
-|---|---|
-| Resource counts by type, per service and per team | `/coverage` per type |
-| On-prem vs cloud mix per service and per team | Resource counts by type |
-| Number of distinct hosting types per service or team | Distinct coverage types |
-| Services with no deployment resources mapped | Services absent from every hosting type |
+def write_csv(path, columns, rows):
+    with open(path, "w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=columns)
+        writer.writeheader()
+        writer.writerows(rows)
 
-## Mapping quality
 
-| Metric or insight | Built from |
-|---|---|
-| Share of resources with a confirmed mapping, per type | `is_confirmed_mapping` |
-| Unmapped resources, per type | `application` null |
-| Resources with no catalog entry | `backstage_entity_ref` null |
-| Resources mapped to an obsolete application | Coverage `application` joined to `status` |
+def main():
+    if not API_KEY:
+        sys.exit("Set the INCIDENT_API_KEY environment variable first.")
+    os.makedirs(OUT_DIR, exist_ok=True)
 
-## Lifecycle
+    listed = pull_incident_list()
+    print(f"{len(listed)} incidents modified {FROM_DATE} to {TO_DATE}")
 
-| Metric or insight | Built from |
-|---|---|
-| Resources by lifecycle (production, archived, unknown) | Coverage `lifecycle` |
-| Share of resources with lifecycle unknown | Coverage `lifecycle` |
-| Production resources under an obsolete application | `lifecycle` joined to `status` |
+    incidents, action_items = [], []
+    raw_path = os.path.join(OUT_DIR, f"incidents_raw_{TODAY}.jsonl")
+    with open(raw_path, "w", encoding="utf-8") as raw:
+        for n, item in enumerate(listed, start=1):
+            d = get("/api/public/incident/byid", {"id": item["id"]})
+            raw.write(json.dumps(d) + "\n")
 
-## Trends (need two or more monthly snapshots)
+            incidents.append({
+                "incident_id": d.get("id"),
+                "title": d.get("title"),
+                "sbu": d.get("sbu"),
+                "incident_type": item.get("incidentType"),
+                "start_datetime": d.get("startDateTime"),
+                "critical_or_swe_escalated": d.get("criticalOrSweEscalated"),
+                "incident_defcon": d.get("incidentDefcon"),
+                "last_modified_on": d.get("lastModifiedOn"),
+            })
 
-| Metric or insight | Built from |
-|---|---|
-| Applications and services added or retired, month over month | Snapshot comparison |
-| Change in mapping coverage, month over month | Snapshot comparison |
-| Ownership changes | Snapshot comparison of `owner` |
-| Growth or shrinkage in resources per team | Snapshot comparison |
+            for pm in d.get("postmortems") or []:
+                for ai in pm.get("actionItems") or []:
+                    action_items.append({
+                        "incident_id": d.get("id"),
+                        "postmortem_id": pm.get("id"),
+                        "ticket_or_jira_id": ai.get("ticketOrJiraId"),
+                        "type": ai.get("type"),
+                        "title": ai.get("title"),
+                        "severity": ai.get("severity"),
+                        "status": ai.get("status"),
+                        "eta": ai.get("eta"),
+                        "resolved_date": ai.get("resolvedDate"),
+                        "assignee": ai.get("assignee"),
+                        "snapshot_date": TODAY,
+                    })
+
+            if n % 50 == 0:
+                print(f"  {n} of {len(listed)} incidents pulled")
+
+    write_csv(os.path.join(OUT_DIR, f"incident_{TODAY}.csv"),
+              list(incidents[0].keys()) if incidents else [], incidents)
+    write_csv(os.path.join(OUT_DIR, f"action_item_{TODAY}.csv"),
+              list(action_items[0].keys()) if action_items else [], action_items)
+
+    print(f"Done: {len(incidents)} incidents, {len(action_items)} action items "
+          f"saved in {OUT_DIR}")
+
+
+if __name__ == "__main__":
+    main()
