@@ -78,9 +78,11 @@ Choose the method based on **how the individual receives authorization**.
     - **Direct provisioning** — SailPoint sends the approved assignment to the target system. The responsible team investigates failed or incomplete transactions.
     - **Manual fulfillment** — The assigned administrator checks the approved request, grants the specified permissions and records the result against the fulfillment task. Link any separate ticket to the SailPoint request.
 
-    ### 4. Verify the assignment
+    ### 4. Confirm fulfillment
 
-    Use the integration result if it confirms the actual entitlement assigned at the target. If it only confirms that SailPoint sent the request or closed a task, obtain the target assignment record and complete the checks below.
+    **Direct provisioning.** The responsible team monitors integration failures and assignment discrepancies. Where the integration meets the automation checks below, the team reviews exceptions without manually checking each successful grant. The individual request still requires the configured approvals.
+
+    **Manual fulfillment.** The administrator compares the actual assignment with the approved request and links the target record to the fulfillment task before closing it.
 
 === "Rule-based"
 
@@ -88,13 +90,13 @@ Choose the method based on **how the individual receives authorization**.
 
     The application owner or authorized approver documents the business purpose, eligible population, authoritative attributes and corresponding entitlements. Confirm least privilege, assess conflicting access and approve the rule and mappings before activation.
 
-    ### 2. Evaluate eligibility
+    ### 2. Validate the rule
 
-    The automated process compares the individual's attributes with the approved criteria. Retain the rule version and the eligibility result or historical source attributes that explain why the individual qualified at that time.
+    Before activation and after material changes, test representative cases. Confirm that an eligible user receives the intended permissions, an ineligible user receives none through the rule and missing or invalid attributes do not trigger an unintended grant.
 
-    ### 3. Grant and verify access
+    ### 3. Provision access and monitor exceptions
 
-    Automation grants the mapped entitlement. The responsible team monitors results, investigates failures and confirms that the target assignment matches the rule. Apply the checks below using the approved rule as the authorization.
+    The automated process evaluates authoritative attributes against the approved rule and grants the mapped entitlement. The responsible team monitors failed, incomplete or unexpected assignments and investigates exceptions. The approved rule authorizes qualifying grants without an individual request.
 
     ### 4. Maintain the rule
 
@@ -103,18 +105,24 @@ Choose the method based on **how the individual receives authorization**.
     !!! note "When an individual request is unnecessary"
         An approved rule can authorize a grant when the individual met its criteria at the time of provisioning. A current department or job title alone cannot establish historical eligibility.
 
-### Confirm the result for every method
+### Verify manually fulfilled requests
 
-Authorized personnel or controlled automation compare the actual assignment with the authorization. Confirm that:
+For each manual grant, including a SailPoint fulfillment task, the provisioner or designated reviewer compares the target record with the approved request. Check the recipient, environment, resource, permissions and expiration date. Confirm that all required approvals preceded the grant.
 
-- The correct person received access to the approved resource and environment.
-- The assigned entitlement matches the approved permission or rule mapping.
-- All required approvals were in place before the grant.
-- Any restrictions and expiration date took effect.
+### Validate automated provisioning
 
-A separate manual check is unnecessary when a documented, change-controlled workflow enforces the approved assignment and confirms the result at the target.
+For SailPoint direct fulfillment and rule-based grants, the team responsible for the integration tests the process before use and after material changes. Confirm that the correct account receives only the authorized permissions, restrictions take effect and failures or mismatches reach the team responsible for resolution.
 
-If a grant fails, is incomplete, exceeds approval or lacks authorization, investigate promptly. Restrict unauthorized access, correct the assignment and confirm the result at the target in accordance with firmwide requirements. Record the issue, actions and resolution.
+Management may rely on existing IAM testing and monitoring when they cover the application, mappings and access paths in use.
+
+!!! note "When automation confirms the result"
+    Successful automated grants require no separate manual review when the team has validated the workflow, controls changes and monitors exceptions. A message that a request was sent or a task closed does not establish what the target granted. If the integration cannot confirm the result, use a target-system report or another reliable check to identify discrepancies.
+
+Include automatically assigned access in the quarterly user access review under AM-03.
+
+### Resolve exceptions
+
+Investigate failed, incomplete, incorrect or unauthorized grants. Restrict unauthorized access, correct the assignment and confirm the result at the target. If a rule or mapping caused the issue, identify other affected users and correct their access. Document the resolution in accordance with firmwide requirements.
 
 ## 4. Evidence Expectations
 
@@ -131,17 +139,19 @@ Keep current records showing how the control works and who performs it.
 
 ### Execution Evidence
 
-Keep system-generated records of actual additions and modifications across all access paths. For a requested period, be able to produce the original listing and show how you verified its completeness and accuracy, including the systems covered, extraction dates, filters and record counts.
+Keep the records below in the systems that already capture them. A successful automated grant does not require a separate ticket, screenshot or reviewer sign-off.
 
-| Method | What to retain for each grant or change |
+| Activity | Records to keep |
 |---|---|
-| Manual ticket | Ticket showing the request, justification, approvers, dated decisions and a reference to the target assignment. |
-| SailPoint | Access Center request, justification, approval history and target confirmation. For manual fulfillment, include the linked task and target assignment record. |
-| Rule-based | Approved rule and mapping effective at the time, dated eligibility result or historical source attributes, and the resulting assignment. |
+| Manual ticket | Request, justification, dated manager and application owner decisions, and the target assignment record. |
+| SailPoint request | Request, justification and approval history. For manual fulfillment, include the linked task and target assignment record. |
+| Automated fulfillment | Test results from initial implementation and material changes, including expected and actual permissions at the target. Keep monitoring results and records of failures and corrections. |
+| Rule-based authorization | Approved rule and mapping versions, dated review decisions, and the eligibility result or historical attributes that explain why the individual qualified when access was granted. |
+| Exception resolution | Investigation, affected accounts, corrective actions and confirmation that the correction took effect. |
 
-For every method, retain the recipient, actual entitlement, resource or environment, provisioner or automated process, grant timestamp and applicable restrictions. Keep the validation result and any investigation, correction and confirmation of resolution.
+For any selected grant, use existing records to trace the authorization to the recipient, resource, environment, actual permission, restrictions, provisioner or automated process and grant timestamp.
 
-The activity listing supports assessment. AM-03 covers periodic review of direct assignments that could bypass provisioning workflows.
+Keep system-generated records of additions and modifications across all access paths. For a requested period, be able to produce the original listing and explain how you checked completeness and accuracy, including source systems, extraction dates, filters and counts. This supports assessment without adding a recurring reconciliation to AM-01.
 
 ## 5. Common Implementation Gaps
 
