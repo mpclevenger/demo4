@@ -1,0 +1,106 @@
+site_name: Technology Risk Control Playbooks
+site_description: Technology-agnostic control design, execution and evidence guidance aligned to the completed control catalog.
+theme:
+  name: material
+  font: false
+  palette:
+  - scheme: default
+    primary: indigo
+    accent: indigo
+    toggle:
+      icon: material/brightness-7
+      name: Switch to dark mode
+  - scheme: slate
+    primary: indigo
+    accent: indigo
+    toggle:
+      icon: material/brightness-4
+      name: Switch to light mode
+  features:
+  - navigation.sections
+  - navigation.top
+  - navigation.footer
+  - navigation.indexes
+  - search.suggest
+  - search.highlight
+  - content.code.copy
+plugins:
+- search
+markdown_extensions:
+- admonition
+- attr_list
+- tables
+- toc
+- pymdownx.details
+- pymdownx.superfences
+- pymdownx.tabbed:
+    alternate_style: true
+strict: true
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+nav:
+- Home: index.md
+- Control Catalog Crosswalk: crosswalk.md
+- Access Management:
+  - AM-01 — Access Provisioning: playbooks/access/Access_Provisioning_and_Authorization.md
+  - AM-02 — Access Deprovisioning: playbooks/access/Access_Removal.md
+  - Access Lookback Assessment: playbooks/access/Access_Lookback_Assessment.md
+  - AM-03 / AM-06 — User and Privileged Access Review: playbooks/access/User_Access_Review.md
+  - AM-04 — Emergency and Break-Glass Access: playbooks/access/Alternative_and_Break_Glass_Access.md
+  - AM-05 — Password Management Review: playbooks/access/Password_Management_Review.md
+  - AM-07 — Non-Human Identity Credential Rotation: playbooks/access/Non_Human_Identity_Credential_Rotation.md
+  - AM-08 — Non-Human Identity Review: playbooks/access/Non_Human_Identity_Management.md
+  - AM-09 — Roles-to-Permissions Review: playbooks/access/Roles_to_Permissions_Review.md
+- Change and Configuration Management:
+  - CM-01 — Production Change Management: playbooks/change-and-configuration/Production_Change_Management.md
+  - CM-02 — Production Change Monitoring: playbooks/change-and-configuration/Unauthorized_Change_Detection.md
+  - CM-03 — Change Segregation of Duties: playbooks/change-and-configuration/Change_Segregation_of_Duties.md
+  - CM-04 — Emergency Change Management: playbooks/change-and-configuration/Emergency_Change_Management.md
+  - CM-05 — Environment Segregation: playbooks/change-and-configuration/Environment_and_Resource_Segregation.md
+  - CM-06 — Configuration Compliance: playbooks/change-and-configuration/Configuration_Baselines_and_Compliance.md
+- Technology Operations:
+  - OP-01 — System Logging and Reliability: playbooks/operations-and-resilience/Audit_Logging_and_Reliability.md
+  - OP-02 — Job and Workflow Monitoring: playbooks/operations-and-resilience/Automated_Job_and_Workload_Monitoring.md
+  - OP-03 — Service Health and Availability Monitoring: playbooks/operations-and-resilience/Platform_Health_and_Availability_Monitoring.md
+  - OP-04 — Capacity Management: playbooks/operations-and-resilience/Capacity_and_Performance_Management.md
+  - OP-05 — Service Level and Error Budget Management: playbooks/operations-and-resilience/Service_Level_and_Error_Budget_Management.md
+  - OP-06 — Incident Management: playbooks/operations-and-resilience/Incident_Management.md
+  - OP-07 — Problem Management: playbooks/operations-and-resilience/Problem_Management.md
+  - OP-08 — Technology Version and Support Management: playbooks/change-and-configuration/Technology_Lifecycle_Management.md
+  - OP-09 — Vendor Change Impact Assessment: playbooks/change-and-configuration/Vendor_Release_and_Change_Assessment.md
+- Backup and Recovery:
+  - BR-01 — Backup Management: playbooks/operations-and-resilience/Backup_and_Data_Recoverability.md
+  - BR-02 — Disaster Recovery Planning: playbooks/operations-and-resilience/Recovery_and_Continuity_Planning.md
+  - BR-03 — Disaster Recovery Testing: playbooks/operations-and-resilience/Recovery_and_Resilience_Testing.md
+  - BR-04 — Backup Restoration Testing: playbooks/operations-and-resilience/Backup_Restoration_Testing.md
+- Data Management and Integrity:
+  - DM-01 — Data Transfer Reconciliation: playbooks/data-and-security/Source_to_Target_Reconciliation.md
+  - DM-02 — Data Quality Management: playbooks/data-and-security/Data_Quality_Management.md
+  - DM-03 — Business Output Validation: playbooks/data-and-security/Published_Output_Validation.md
+  - DM-04 — Data Retention and Disposal: playbooks/data-and-security/Data_Retention_and_Disposal.md
+  - DM-05 — Data Governance Compliance: playbooks/data-and-security/Data_Governance_Coverage.md
+  - DM-06 — Direct Data Modifications: playbooks/data-and-security/Direct_Data_Modifications.md
+- Technology Governance:
+  - GOV-01 — Technology Ownership and Accountability: playbooks/governance/Platform_Ownership_and_Shared_Responsibility.md
+  - GOV-02 — Technology Asset Inventory Management: playbooks/governance/Resource_Inventory_Completeness_and_Ownership.md
+  - GOV-03 — Annual Technology Inventory Attestation: playbooks/governance/Annual_Technology_Inventory_Attestation.md
+  - GOV-04 — Technology Onboarding and Readiness: playbooks/governance/Resource_and_Workload_Onboarding.md
+  - GOV-05 — Technology Decommissioning: playbooks/governance/Resource_Retirement_and_Decommissioning.md
+  - GOV-06 — Technology Risk Exception Management: playbooks/governance/Exception_Management.md
+  - GOV-07 — Third-Party Technology Control Responsibilities: playbooks/governance/Third_Party_Assurance.md
+- Controls Referred to Other Functions:
+  - SEC-01 — Artifact and Image Security: playbooks/data-and-security/Artifact_and_Image_Security.md
+  - SEC-02 — Network Segmentation and Restrictions: playbooks/data-and-security/Network_Segmentation_and_Restrictions.md
+  - SEC-03 — Secrets and Credential Protection: playbooks/data-and-security/Secrets_and_Credential_Protection.md
+- Three-Perspective Review: review/Senior_IT_Director_Review.md
+- Playbook Indexes:
+  - Access: playbooks/access/index.md
+  - Change And Configuration: playbooks/change-and-configuration/index.md
+  - Operations And Resilience: playbooks/operations-and-resilience/index.md
+  - Data And Security: playbooks/data-and-security/index.md
+  - Governance: playbooks/governance/index.md
