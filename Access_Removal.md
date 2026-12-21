@@ -9,7 +9,7 @@
 
 Management removes or adjusts access when lifecycle-based events change an individual’s responsibilities or end employment. Management also removes temporary or otherwise unnecessary access when authorization ends.
 
-This control applies to user access across all applicable technology layers and access paths, including privileged and administrative entitlements. It covers terminations, transfers, temporary access expirations and other requests for access removal or modification, including requests initiated under AM-01. Retirement of non-human identities is initiated under [AM-05](Non_Human_Identity_Management.md); management applies established access removal processes where applicable.
+This control applies to user access across all applicable technology layers and access paths, including privileged and administrative entitlements. It covers terminations, transfers, temporary access expirations and other requests for access removal or modification, including requests initiated under AM-01. Retirement of non-human identities is initiated under [AM-05](Non_Human_Identity_Management.md). Management applies established access removal processes where applicable.
 
 Management may leverage existing firmwide processes where they address the applicable control requirements. Management should confirm that each identified access path is covered by the process relied upon and address any path that is not.
 
@@ -111,7 +111,7 @@ For each applicable removal or modification, retain records identifying:
 - Applicable temporary access expiration dates.
 - Investigation and resolution or approved disposition of identified exceptions, including any late-access exposure assessment.
 
-Management may leverage existing records where they demonstrate the applicable requirements. Retain evidence in accordance with firmwide retention requirements. The ability to produce reliable event populations supports assessment; it does not establish a separate recurring reconciliation control under AM-02.
+Management may leverage existing records where they demonstrate the applicable requirements. Retain evidence in accordance with firmwide retention requirements. The ability to produce reliable event populations supports assessment. It does not establish a separate recurring reconciliation control under AM-02.
 
 ## Common Implementation Gaps
 
