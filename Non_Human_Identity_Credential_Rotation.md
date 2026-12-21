@@ -1,6 +1,6 @@
 # Non-Human Identity Credential Rotation
 
-**Control ID:** AM-08  
+**Control ID:** AM-07  
 **Domain:** Access Management  
 **Recommended Frequency:** Semiannual  
 **Oversight:** Technology Risk
@@ -28,7 +28,7 @@ Management should address the following when establishing or evaluating credenti
 
 | Design Consideration | Practice |
 |---|---|
-| Population | Identify applicable non-human identities and their rotatable credentials across all relevant technology layers, leveraging the inventory maintained under AM-05. |
+| Population | Identify applicable non-human identities and their rotatable credentials across all relevant technology layers, leveraging the inventory maintained under AM-01 and AM-02. |
 | Existing Coverage | Identify credentials covered by CyberArk, Active Directory managed rotation or another firm-approved automated rotation control. Confirm that rotation is enabled, the applicable interval meets requirements, and successful execution and failure handling are demonstrable. |
 | Rotation Schedule | Rotate credentials outside established coverage at intervals not exceeding six months, or sooner where firmwide requirements prescribe a shorter interval. Establish each due date from the last successful rotation or, where no rotation has occurred, the initial issuance date. |
 | Due Date Tracking | Track applicable credential due dates and review upcoming deadlines frequently enough to identify and address impending overdue rotations. A monthly review is recommended. |
@@ -41,7 +41,7 @@ Management should address the following when establishing or evaluating credenti
 
 ### Determine coverage and due dates
 
-The owner compares the AM-05 inventory with credential metadata from the target systems and approved vaults. Match each credential separately, including multiple keys for one identity. Document exclusions for identities without persistent credentials.
+The owner compares the non-human identity inventory with credential metadata from the target systems and approved vaults. Match each credential separately, including multiple keys for one identity. Document exclusions for identities without persistent credentials.
 
 Calculate each due date from the last successful rotation or initial issuance. Apply the shorter of six months and any stricter firmwide interval. Escalate unknown dates and investigate promptly. Never reset the clock based on an attempted rotation.
 
@@ -112,8 +112,8 @@ Management addresses identified gaps in accordance with established firmwide pro
 
 ## Related Controls
 
-- [AM-05 — Non-Human Identity Management](Non_Human_Identity_Management.md)
-- [AM-06 — Non-Human Identity Review](Non_Human_Identity_Management.md)
+- [AM-05 — Password Management Review](Password_Management_Review.md)
+- [AM-08 — Non-Human Identity Review](Non_Human_Identity_Management.md)
 - [AM-02 — Access Deprovisioning](Access_Removal.md)
 - [CM-01 — Production Change Management](../change-and-configuration/Production_Change_Management.md)
 - [SEC-03 — Secrets and Credential Protection](../data-and-security/Secrets_and_Credential_Protection.md)

@@ -9,7 +9,7 @@
 
 Management removes or adjusts access when lifecycle-based events change an individual’s responsibilities or end employment. Management also removes temporary or otherwise unnecessary access when authorization ends.
 
-This control applies to user access across all applicable technology layers and access paths, including privileged and administrative entitlements. It covers terminations, transfers, temporary access expirations and other requests for access removal or modification, including requests initiated under AM-01. Retirement of non-human identities is initiated under [AM-05](Non_Human_Identity_Management.md). Management applies established access removal processes where applicable.
+This control applies to user access across all applicable technology layers and access paths, including privileged and administrative entitlements. It covers terminations, transfers, temporary access expirations and other requests for access removal or modification, including requests initiated under AM-01. This process also covers non-human identities identified for retirement, including through [AM-08](Non_Human_Identity_Management.md).
 
 Management may leverage existing firmwide processes where they address the applicable control requirements. Management should confirm that each identified access path is covered by the process relied upon and address any path that is not.
 
@@ -72,6 +72,10 @@ Choose the method that actually removes each entitlement. A single lifecycle-bas
     2. The administrator removes or adjusts the identified access. Address applicable local accounts, delegated rights, active sessions and individual tokens.
     3. Check the remaining effective permissions at the target. Record the actual completion time and supporting evidence for each affected resource. Track unresolved items through completion.
 
+### Retire non-human identities
+
+The owner identifies dependent workloads, jobs and pipelines and coordinates their transition. The administrator removes permissions, disables the identity and revokes credentials and tokens. Confirm that alternate authentication paths no longer work and that dependent services remain operational. Update the inventory and retain the retirement authorization, timestamps and verification results.
+
 ### Check timing and resolve exceptions
 
 Compare the actual removal time on each path with the applicable deadline. A closed ticket or disabled directory account alone cannot establish that all access ended.
@@ -131,5 +135,5 @@ Management addresses identified gaps in accordance with established firmwide pro
 
 - [AM-01 — Access Provisioning](Access_Provisioning_and_Authorization.md)
 - [AM-03 — User Access Review](User_Access_Review.md)
-- [AM-05 — Non-Human Identity Management](Non_Human_Identity_Management.md)
+- [AM-05 — Password Management Review](Password_Management_Review.md)
 - [OP-06 — Incident Management](../operations-and-resilience/Incident_Management.md)

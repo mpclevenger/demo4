@@ -9,7 +9,7 @@
 
 Management authorizes access before granting it and limits permissions to what each person needs to perform their responsibilities.
 
-This control covers new and modified user access across all applicable technology layers, including standard, privileged, administrative and temporary access. Follow [AM-04](Alternative_and_Break_Glass_Access.md) for emergency use and [AM-05](Non_Human_Identity_Management.md) for non-human identities.
+This control covers new and modified user access across all applicable technology layers, including standard, privileged, administrative and temporary access. Follow [AM-04](Alternative_and_Break_Glass_Access.md) for emergency use and [AM-08](Non_Human_Identity_Management.md) for annual non-human identity recertification.
 
 ## Control Design
 
@@ -105,6 +105,13 @@ Choose the method based on **how the individual receives authorization**.
     !!! note "When an individual request is unnecessary"
         An approved rule can authorize a grant when the individual met its criteria at the time of provisioning. A current department or job title alone cannot establish historical eligibility.
 
+### Create or modify a non-human identity
+
+1. The requester identifies the service account, service principal, workload or deployment identity, its accountable owner, business purpose, dependencies and minimum permissions. Justify privileged or interactive use.
+2. The authorized approver reviews the purpose and permissions before creation or modification. The administrator checks the actual assignment and confirms that the workload operates as intended.
+3. Record ownership, permissions, credential type, retrieval rights and rotation arrangements in the inventory. Apply firmwide credential protection requirements. Route applicable credentials to AM-07.
+4. When ownership changes, confirm acceptance, update responsibilities and remove obsolete retrieval rights. Retain the approval, inventory update and verification results without secret values.
+
 ### Verify manually fulfilled requests
 
 For each manual grant, including a SailPoint fulfillment task, the provisioner or designated reviewer compares the target record with the approved request. Check the recipient, environment, resource, permissions and expiration date. Confirm that all required approvals preceded the grant.
@@ -167,6 +174,6 @@ Keep system-generated records of additions and modifications across all access p
 - [AM-02 — Access Deprovisioning](Access_Removal.md)
 - [AM-03 — User Access Review](User_Access_Review.md)
 - [AM-04 — Emergency and Break-Glass Access](Alternative_and_Break_Glass_Access.md)
-- [AM-05 — Non-Human Identity Management](Non_Human_Identity_Management.md)
-- [AM-07 — Roles-to-Permissions Review](Roles_to_Permissions_Review.md)
+- [AM-05 — Password Management Review](Password_Management_Review.md)
+- [AM-09 — Roles-to-Permissions Review](Roles_to_Permissions_Review.md)
 - [CM-01 — Production Change Management](../change-and-configuration/Production_Change_Management.md)

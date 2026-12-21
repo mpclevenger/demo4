@@ -1,6 +1,6 @@
 # Roles-to-Permissions Review
 
-**Control ID:** AM-07  
+**Control ID:** AM-09  
 **Domain:** Access Management  
 **Recommended Frequency:** Annual  
 **Oversight:** Technology Risk
@@ -11,7 +11,7 @@ Management periodically reviews roles, groups and their effective permissions to
 
 This control applies to standard and custom roles, groups, permission sets and inherited permissions across all applicable technology layers and access paths, including access to underlying resources that may bypass application or platform-level restrictions.
 
-The review evaluates the permissions associated with roles and groups, rather than whether individual users or non-human identities should retain their assigned access. Those assessments are addressed under AM-03 and AM-06, respectively. Conflicting development and production implementation access for in-house developed applications is addressed under CM-03.
+The review evaluates the permissions associated with roles and groups, rather than whether individual users or non-human identities should retain their assigned access. Those assessments are addressed under AM-03 and AM-08, respectively. Conflicting development and production implementation access for in-house developed applications is addressed under CM-03.
 
 Management may leverage existing firmwide processes where they address the applicable control requirements. Management should confirm that each identified access path is covered by the process relied upon and address any path that is not.
 
@@ -99,6 +99,6 @@ Management addresses identified gaps through established firmwide processes.
 
 - [AM-01 — Access Provisioning](Access_Provisioning_and_Authorization.md)
 - [AM-03 — User Access Review](User_Access_Review.md)
-- [AM-05 and AM-06 — Non-Human Identity Management and Review](Non_Human_Identity_Management.md)
+- [AM-08 — Non-Human Identity Review](Non_Human_Identity_Management.md)
 - [CM-01 — Production Change Management](../change-and-configuration/Production_Change_Management.md)
 - [CM-03 — Change Segregation of Duties](../change-and-configuration/Change_Segregation_of_Duties.md)
