@@ -1,5 +1,0 @@
-INHERIT: mkdocs.yml
-use_directory_urls: false
-plugins:
-  - search
-  - offline
